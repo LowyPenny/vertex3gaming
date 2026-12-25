@@ -1,0 +1,493 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0c0812">
+<title>Games | Vertex 3</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:#0c0812;
+ color:#f5f0fa;
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+
+/* NAVIGATION */
+header{
+ position:relative;
+ z-index:10;
+ min-height:74px;
+ padding:12px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ background:rgba(12,8,18,.97);
+ border-bottom:1px solid #6c328a;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ font-size:22px;
+ font-weight:900;
+ white-space:nowrap;
+}
+.logo{
+ width:44px;
+ height:44px;
+ display:grid;
+ place-items:center;
+ border-radius:12px;
+ background:linear-gradient(140deg,#e1c4ff,#a13de0 65%,#50147d);
+ box-shadow:0 0 22px #a13de044;
+}
+nav{
+ display:flex;
+ align-items:center;
+ gap:22px;
+ flex-wrap:wrap;
+}
+nav a{
+ color:#d5cbdc;
+ font-size:14px;
+ transition:.2s;
+}
+nav a:hover,nav .active{color:#d18aff}
+nav .active{
+ border-bottom:2px solid #bc61ef;
+ padding-bottom:7px;
+}
+.discord{
+ padding:10px 17px;
+ border-radius:9px;
+ background:linear-gradient(110deg,#7729b4,#a648df);
+ color:white!important;
+ font-weight:bold;
+}
+
+/* HERO */
+.hero{
+ min-height:410px;
+ position:relative;
+ display:flex;
+ align-items:center;
+ overflow:hidden;
+ background:
+ linear-gradient(90deg,rgba(10,6,16,.96) 0%,rgba(10,6,16,.75) 47%,rgba(10,6,16,.15) 100%),
+ url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=2000&q=90")
+ center 48%/cover;
+ border-bottom:1px solid #713a91;
+}
+.hero:after{
+ content:"";
+ position:absolute;
+ inset:auto 0 0;
+ height:100px;
+ background:linear-gradient(transparent,#0c0812);
+}
+.hero-inner{
+ position:relative;
+ z-index:2;
+ width:min(1180px,90%);
+ margin:auto;
+ padding:65px 0;
+}
+.eyebrow{
+ color:#d18aff;
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:4px;
+}
+.hero h1{
+ max-width:650px;
+ font-size:clamp(44px,6vw,72px);
+ line-height:1.05;
+ margin:14px 0;
+ letter-spacing:-2px;
+}
+.hero h1 span{
+ color:#bd65ed;
+ text-shadow:0 0 25px #a43be966;
+}
+.hero p{
+ max-width:590px;
+ color:#e0d6e8;
+ font-size:17px;
+}
+.hero-button{
+ display:inline-block;
+ margin-top:17px;
+ padding:13px 22px;
+ background:linear-gradient(110deg,#842cc1,#b04ce7);
+ border-radius:9px;
+ font-weight:bold;
+ box-shadow:0 0 24px #a43be944;
+ transition:.2s;
+}
+.hero-button:hover{transform:translateY(-3px)}
+
+/* MAIN */
+main{
+ width:min(1180px,91%);
+ margin:0 auto 75px;
+}
+.section-intro{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:30px;
+ margin:48px 0 25px;
+}
+.section-intro h2{
+ font-size:32px;
+ margin:0;
+}
+.section-intro h2 span{color:#bd65ed}
+.section-intro p{
+ max-width:570px;
+ color:#c8bfd1;
+ margin:0;
+ font-size:14px;
+}
+
+/* GAME CARDS */
+.games{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:24px;
+}
+.game-card{
+ position:relative;
+ overflow:hidden;
+ min-height:470px;
+ border-radius:17px;
+ border:1px solid #67427f;
+ background:#18121f;
+ transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+.game-card:hover{
+ transform:translateY(-6px);
+ border-color:#c06cff;
+ box-shadow:0 15px 40px #0007,0 0 22px #a43be922;
+}
+.game-image{
+ height:255px;
+ background-size:cover;
+ background-position:center;
+ position:relative;
+}
+.game-image:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,#18121f,transparent 55%);
+}
+.dbd-image{
+ background-image:
+ url("https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=1200&q=90");
+}
+.overwatch-image{
+ background-image:
+ url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=90");
+}
+.game-content{
+ position:relative;
+ padding:0 24px 24px;
+ margin-top:-15px;
+}
+.game-tag{
+ display:inline-block;
+ background:#57256f;
+ border:1px solid #a34acb;
+ color:#e7c8ff;
+ padding:5px 11px;
+ border-radius:30px;
+ font-size:10px;
+ letter-spacing:1px;
+ font-weight:bold;
+}
+.game-content h3{
+ font-size:27px;
+ margin:12px 0 7px;
+}
+.game-content p{
+ color:#c9c0d2;
+ font-size:14px;
+ margin:0;
+}
+.game-footer{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ border-top:1px solid #42334e;
+ margin-top:20px;
+ padding-top:14px;
+}
+.game-footer span{
+ color:#c28ae4;
+ font-size:12px;
+ font-weight:bold;
+}
+.game-footer a{
+ font-size:12px;
+ color:#fff;
+ background:#57256f;
+ padding:8px 12px;
+ border-radius:7px;
+}
+
+/* COMMUNITY AREA */
+.community{
+ position:relative;
+ overflow:hidden;
+ margin-top:35px;
+ padding:35px;
+ border:1px solid #78469b;
+ border-radius:18px;
+ background:
+ radial-gradient(ellipse at 90% 50%,#8c32ba44,transparent 45%),
+ linear-gradient(110deg,#21142c,#15101d);
+}
+.community-label{
+ color:#c987ed;
+ font-size:11px;
+ letter-spacing:3px;
+ font-weight:bold;
+}
+.community h2{
+ margin:8px 0;
+ font-size:clamp(25px,4vw,36px);
+}
+.community h2 span{color:#c16aee}
+.community p{
+ max-width:760px;
+ color:#d0c6d9;
+ font-size:14px;
+}
+.game-types{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ margin:20px 0;
+}
+.game-types span{
+ border:1px solid #68447d;
+ border-radius:30px;
+ padding:7px 13px;
+ background:#21182b;
+ color:#e0c8ef;
+ font-size:12px;
+}
+.community-button{
+ display:inline-block;
+ margin-top:5px;
+ padding:12px 19px;
+ border-radius:9px;
+ background:linear-gradient(110deg,#812bbd,#aa48df);
+ font-size:13px;
+ font-weight:bold;
+}
+
+/* BOTTOM */
+.bottom-note{
+ display:grid;
+ grid-template-columns:auto 1fr;
+ gap:18px;
+ align-items:center;
+ margin-top:22px;
+ padding:22px;
+ border:1px solid #44334f;
+ border-radius:13px;
+ background:#17121e;
+}
+.bottom-icon{
+ font-size:32px;
+ color:#bd65ed;
+}
+.bottom-note h3{margin:0 0 3px}
+.bottom-note p{
+ color:#bdb3c7;
+ font-size:13px;
+ margin:0;
+}
+
+/* FOOTER */
+footer{
+ border-top:1px solid #403048;
+ padding:28px 5%;
+ text-align:center;
+ color:#a99eaf;
+ font-size:13px;
+}
+footer strong{color:white;font-size:16px}
+
+/* RESPONSIVE */
+@media(max-width:850px){
+ header{flex-direction:column}
+ nav{justify-content:center;gap:14px}
+ .hero{min-height:350px}
+ .section-intro{display:block}
+ .section-intro p{margin-top:10px}
+ .games{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+ .hero{min-height:320px}
+ .hero h1{font-size:43px}
+ .hero p{font-size:14px}
+ .game-card{min-height:auto}
+ .game-image{height:200px}
+ .community{padding:23px}
+ .bottom-note{grid-template-columns:1fr}
+ main{width:93%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="brand" href="index.html">
+ <span class="logo">V3</span>
+ Vertex 3
+</a>
+
+<nav>
+ <a href="index.html">Home</a>
+ <a href="team.html">Team</a>
+ <a href="tickets.html">Tickets</a>
+ <a href="rules.html">Regeln</a>
+ <a href="partners.html">Partner</a>
+ <a class="active" href="games.html">Games</a>
+ <a href="streamers.html">Streamer</a>
+ <a class="discord" href="https://discord.gg/S5vSpGY2ZW" target="_blank" rel="noopener">Discord ↗</a>
+</nav>
+</header>
+
+<section class="hero">
+ <div class="hero-inner">
+  <div class="eyebrow">VERTEX 3 · GAMING COMMUNITY</div>
+  <h1>Finde dein nächstes <span>Game.</span></h1>
+  <p>
+   Egal ob Horror, Action oder Team-Shooter:
+   Bei Vertex 3 findest du Leute zum gemeinsamen Zocken,
+   Austauschen und Kennenlernen.
+  </p>
+  <a class="hero-button" href="#unsere-games">Unsere Games entdecken ↓</a>
+ </div>
+</section>
+
+<main>
+
+<section class="section-intro" id="unsere-games">
+ <h2>Unsere <span style="color:#bd65ed">Community-Games</span></h2>
+ <p>
+  Diese beiden Spiele sind momentan besonders bei unseren
+  Mitgliedern vertreten. Hier findest du Mitspieler und
+  kannst gemeinsame Runden organisieren.
+ </p>
+</section>
+
+<div class="games">
+
+<article class="game-card">
+ <div class="game-image dbd-image"></div>
+ <div class="game-content">
+  <span class="game-tag">AKTUELLER COMMUNITY-FAVORIT</span>
+  <h3>Dead by Daylight</h3>
+  <p>
+   Vier Überlebende. Ein Killer. Ein gemeinsames Ziel:
+   Entkommen! Dead by Daylight bietet spannende Verfolgungsjagden,
+   taktische Entscheidungen und jede Menge Nervenkitzel.
+   Perfekt für gemeinsame Runden mit der Community.
+  </p>
+  <div class="game-footer">
+   <span>Horror · Multiplayer · Survival</span>
+   <a href="https://www.deadbydaylight.com/" target="_blank" rel="noopener">Zum Spiel ↗</a>
+  </div>
+ </div>
+</article>
+
+<article class="game-card">
+ <div class="game-image overwatch-image"></div>
+ <div class="game-content">
+  <span class="game-tag">AKTUELLER COMMUNITY-FAVORIT</span>
+  <h3>Overwatch</h3>
+  <p>
+   Wählt eure Helden, findet eure Rolle und arbeitet als Team
+   zusammen. Overwatch verbindet schnelle Action mit
+   unterschiedlichen Spielstilen und spannenden Matches.
+   Gemeinsam macht es gleich doppelt Spaß.
+  </p>
+  <div class="game-footer">
+   <span>Action · Hero-Shooter · Teamplay</span>
+   <a href="https://overwatch.blizzard.com/" target="_blank" rel="noopener">Zum Spiel ↗</a>
+  </div>
+ </div>
+</article>
+
+</div>
+
+<section class="community">
+ <div class="community-label">GAMING OHNE GRENZEN</div>
+ <h2>Nicht nur diese zwei. <span>Alle Games willkommen!</span></h2>
+ <p>
+  Vertex 3 ist nicht auf Dead by Daylight und Overwatch beschränkt.
+  Wir möchten eine Community sein, in der verschiedene Interessen
+  Platz haben. Du spielst ein anderes Game? Kein Problem!
+  Suche Mitspieler, stelle dein Spiel vor oder gründe mit anderen
+  Mitgliedern eine eigene Gaming-Gruppe.
+ </p>
+
+ <div class="game-types">
+  <span>Survival</span>
+  <span>Shooter</span>
+  <span>Horror</span>
+  <span>Racing</span>
+  <span>Strategie</span>
+  <span>Co-op</span>
+  <span>Sandbox</span>
+  <span>Und vieles mehr</span>
+ </div>
+
+ <a class="community-button"
+ href="https://discord.gg/S5vSpGY2ZW"
+ target="_blank" rel="noopener">
+  Eigene Mitspieler finden ↗
+ </a>
+</section>
+
+<section class="bottom-note">
+ <div class="bottom-icon">🎮</div>
+ <div>
+  <h3>Dein Game fehlt noch?</h3>
+  <p>
+   Dann bring es mit! Sprich andere Mitglieder auf unserem Discord
+   an und finde Leute, die Lust auf dasselbe Spiel haben.
+   Neue Spiele und Gruppen sind jederzeit willkommen.
+  </p>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <strong>Vertex 3</strong><br>
+ Gaming · Community · Zusammenhalt
+ <p>
+  <a href="index.html">Startseite</a> ·
+  <a href="team.html">Team</a> ·
+  <a href="tickets.html">Support</a>
+ </p>
+</footer>
+
+</body>
+</html>
