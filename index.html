@@ -2,266 +2,775 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#15151b">
-<meta name="description" content="Vertex 3 – Gaming, Community und gemeinsame Events.">
-<title>Vertex 3 | Gaming Community</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0910">
 
-<style>
-:root {
-  --bg: #111116;
-  --panel: #1b1b23;
-  --purple: #9566c9;
-  --text: #f2f0f5;
-  --muted: #aaa5b3;
-  --border: #34313d;
-}
+  <title>Vertex 3 | Gaming Community</title>
+  <meta name="description" content="Willkommen bei Vertex 3 – deiner Gaming-Community für Overwatch, Dead by Daylight, Teamplay und Zusammenhalt.">
 
-* { box-sizing: border-box; }
+  <style>
+    :root {
+      --bg: #0b0910;
+      --panel: #15121c;
+      --panel2: #1d1727;
+      --purple: #a64de0;
+      --purple2: #c17bea;
+      --text: #f7f3fa;
+      --muted: #aaa2b5;
+      --border: rgba(190, 130, 230, .19);
+    }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-header {
-  background: #17171e;
-  border-bottom: 1px solid var(--border);
-  padding: 18px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 16px;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-.logo {
-  font-size: 25px;
-  font-weight: bold;
-  letter-spacing: 1px;
-}
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
 
-.logo span { color: var(--purple); }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-nav {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
+    button, a {
+      -webkit-tap-highlight-color: transparent;
+    }
 
-nav a {
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 14px;
-}
+    .container {
+      width: min(1160px, 90%);
+      margin: auto;
+    }
 
-nav a:hover { color: white; }
+    /* NAVIGATION */
 
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 55px 22px;
-}
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(13, 10, 18, .94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
 
-.hero {
-  text-align: center;
-  padding: 65px 20px;
-  background: #1b1922;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-}
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
 
-.hero small {
-  color: var(--purple);
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
 
-h1 {
-  font-size: clamp(42px, 8vw, 72px);
-  margin: 12px 0;
-  letter-spacing: 3px;
-}
+    .logo-mark {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: linear-gradient(140deg, #d08aff, #6720b5);
+      color: white;
+      font-size: 22px;
+      font-weight: 900;
+      box-shadow: 0 0 24px #a64de055;
+    }
 
-h1 span { color: var(--purple); }
+    .logo span:last-child {
+      color: var(--purple2);
+    }
 
-.hero p {
-  color: var(--muted);
-  max-width: 580px;
-  margin: 0 auto 25px;
-}
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
 
-.button {
-  display: inline-block;
-  background: var(--purple);
-  color: white;
-  padding: 12px 23px;
-  border-radius: 7px;
-  text-decoration: none;
-  font-weight: bold;
-}
+    nav a {
+      color: #d3ccdb;
+      font-size: 14px;
+      transition: color .2s;
+    }
 
-.button:hover { opacity: .85; }
+    nav a:hover,
+    nav a.active {
+      color: var(--purple2);
+    }
 
-section { margin-top: 55px; }
+    .nav-discord {
+      padding: 10px 18px;
+      border-radius: 9px;
+      background: linear-gradient(110deg, #7934b4, #a54bdb);
+      color: white;
+      font-weight: 700;
+    }
 
-h2 {
-  font-size: 27px;
-  margin-bottom: 20px;
-}
+    /* HERO */
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
+    .hero {
+      position: relative;
+      min-height: 490px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(10,8,15,.97) 0%, rgba(12,9,18,.82) 48%, rgba(10,8,15,.35) 100%),
+        url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=2000&q=85")
+        center 48% / cover no-repeat;
+      border-bottom: 1px solid var(--border);
+    }
 
-.card {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  padding: 23px;
-  border-radius: 11px;
-}
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 75% 50%, #8c35ca25, transparent 48%);
+      pointer-events: none;
+    }
 
-.card h3 { margin-top: 0; }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 650px;
+      padding: 75px 0;
+    }
 
-.card p { color: var(--muted); }
+    .eyebrow {
+      color: var(--purple2);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      margin-bottom: 17px;
+    }
 
-.card a {
-  color: #c5a5ed;
-  text-decoration: none;
-}
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 82px);
+      line-height: 1.04;
+      letter-spacing: -3px;
+      margin-bottom: 22px;
+    }
 
-.notice {
-  border-left: 3px solid var(--purple);
-  background: var(--panel);
-  padding: 18px 22px;
-  border-radius: 5px;
-  color: var(--muted);
-}
+    .hero h1 span {
+      color: var(--purple2);
+      text-shadow: 0 0 35px #a64de055;
+    }
 
-footer {
-  text-align: center;
-  border-top: 1px solid var(--border);
-  padding: 28px;
-  color: var(--muted);
-  font-size: 13px;
-}
+    .hero p {
+      max-width: 550px;
+      color: #d0c8d8;
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
 
-@media (max-width: 600px) {
-  header { padding: 16px 20px; }
-  nav { gap: 12px; }
-  nav a { font-size: 12px; }
-  main { padding: 30px 16px; }
-  .hero { padding: 45px 15px; }
-}
-</style>
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 13px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 23px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      transition: transform .2s, filter .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.13);
+    }
+
+    .btn-primary {
+      background: linear-gradient(110deg, #853bc0, #b45be5);
+      color: white;
+      box-shadow: 0 7px 25px #923ecb35;
+    }
+
+    .btn-secondary {
+      border: 1px solid #80628f;
+      background: #17121eaa;
+      color: white;
+    }
+
+    /* INTRO */
+
+    .intro {
+      padding: 35px 0 15px;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .intro-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 22px;
+      background: linear-gradient(145deg, #191421, #110f16);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      transition: transform .2s, border-color .2s;
+    }
+
+    .intro-card:hover {
+      transform: translateY(-4px);
+      border-color: #9c55c5;
+    }
+
+    .icon-box {
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: #702c9b35;
+      color: var(--purple2);
+      font-size: 23px;
+    }
+
+    .intro-card h3 {
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .intro-card p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* SECTION HEADINGS */
+
+    .section {
+      padding: 65px 0 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-title .eyebrow {
+      margin-bottom: 7px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(27px, 4vw, 36px);
+    }
+
+    .section-title h2 span {
+      color: var(--purple2);
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 9px;
+    }
+
+    .title-line {
+      width: 55px;
+      height: 3px;
+      margin: 15px auto 0;
+      border-radius: 5px;
+      background: var(--purple);
+    }
+
+    /* GAMES */
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .game-card {
+      position: relative;
+      min-height: 290px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 17px;
+      background-color: var(--panel);
+      background-size: cover;
+      background-position: center;
+      transition: transform .25s, border-color .25s;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--purple);
+    }
+
+    .game-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #09070e 0%, #09070eaa 45%, transparent 100%);
+    }
+
+    .overwatch {
+      background-image: url("https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1100&q=85");
+    }
+
+    .dbd {
+      background-image: url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1100&q=85");
+    }
+
+    .game-info {
+      position: relative;
+      z-index: 1;
+      padding: 25px;
+    }
+
+    .game-info .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border: 1px solid #bd79e6;
+      border-radius: 30px;
+      color: var(--purple2);
+      background: #160e20cc;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .game-info h3 {
+      font-size: 25px;
+      margin-bottom: 5px;
+    }
+
+    .game-info p {
+      color: #d2cbd8;
+      font-size: 14px;
+      max-width: 440px;
+    }
+
+    /* COMMUNITY */
+
+    .community-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .community-card {
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      transition: border-color .2s, transform .2s;
+    }
+
+    .community-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--purple);
+    }
+
+    .community-card .icon-box {
+      margin-bottom: 17px;
+    }
+
+    .community-card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .community-card p {
+      color: var(--muted);
+      font-size: 14px;
+      min-height: 65px;
+      margin-bottom: 15px;
+    }
+
+    .text-link {
+      color: var(--purple2);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .text-link:hover {
+      color: white;
+    }
+
+    /* JOIN BANNER */
+
+    .join-banner {
+      position: relative;
+      overflow: hidden;
+      margin: 70px 0;
+      padding: 48px 30px;
+      text-align: center;
+      border: 1px solid #754492;
+      border-radius: 19px;
+      background:
+        radial-gradient(ellipse at 50% 120%, #923acb55, transparent 60%),
+        linear-gradient(120deg, #1a1322, #120e18);
+    }
+
+    .join-banner h2 {
+      font-size: clamp(26px, 4vw, 36px);
+      margin-bottom: 10px;
+    }
+
+    .join-banner h2 span {
+      color: var(--purple2);
+    }
+
+    .join-banner p {
+      color: #c8c0d0;
+      margin-bottom: 23px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #100d15;
+      padding: 32px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-content p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      color: #c4bdcc;
+      font-size: 13px;
+    }
+
+    .footer-links a:hover {
+      color: var(--purple2);
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+      .nav {
+        flex-direction: column;
+        padding: 15px 0;
+      }
+
+      nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+
+      .intro-grid,
+      .community-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .community-card p {
+        min-height: auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 440px;
+        background-position: 58% center;
+      }
+
+      .hero h1 {
+        letter-spacing: -2px;
+      }
+
+      .hero p {
+        font-size: 15px;
+      }
+
+      .games-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .game-card {
+        min-height: 240px;
+      }
+
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-links {
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo"><span>V</span> VERTEX 3</div>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="team.html">Team</a>
-    <a href="tickets.html">Tickets</a>
-    <a href="rules.html">Regeln</a>
-    <a href="partners.html">Partner</a>
-  </nav>
-</header>
+  <header>
+    <div class="container nav">
 
-<main>
+      <a class="logo" href="index.html">
+        <span class="logo-mark">V3</span>
+        VERTEX <span>3</span>
+      </a>
 
-  <div class="hero">
-    <small>Gaming · Community · Zusammenhalt</small>
-    <h1>VERTEX <span>3</span></h1>
-    <p>
-      Willkommen bei Vertex 3!
-      Lerne neue Leute kennen, spiele gemeinsam
-      und werde Teil unserer Gaming-Community.
-    </p>
-    <a class="button"
-       href="https://discord.gg/YbgaeRVBZ">
-       Discord beitreten
-    </a>
-  </div>
+      <nav>
+        <a href="index.html" class="active">Home</a>
+        <a href="team.html">Team</a>
+        <a href="tickets.html">Tickets</a>
+        <a href="rules.html">Regeln</a>
+        <a href="partners.html">Partner</a>
+        <a href="games.html">Games</a>
+        <a href="streamers.html">Streamer</a>
+        <a class="nav-discord" href="https://discord.gg/S5vSpGY2ZW" target="_blank" rel="noopener">Discord ↗</a>
+      </nav>
 
-  <section>
-    <h2>Über Vertex 3</h2>
-    <div class="notice">
-      Vertex 3 ist eine Gaming-Community für Menschen,
-      die gemeinsam spielen, sich austauschen und
-      neue Kontakte knüpfen möchten.
-      Bei uns stehen Gemeinschaft und ein respektvoller
-      Umgang im Mittelpunkt.
     </div>
-  </section>
+  </header>
 
-  <section>
-    <h2>Unsere Schwerpunkte</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Overwatch</h3>
-        <p>Gemeinsam spielen, Teams bilden und neue Mitspieler finden.</p>
+  <main>
+
+    <!-- HERO -->
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+
+          <div class="eyebrow">GAMING · COMMUNITY · TEAMPLAY</div>
+
+          <h1>
+            Willkommen bei<br>
+            Vertex <span>3</span>
+          </h1>
+
+          <p>
+            Mehr als nur gemeinsam spielen.
+            Entdecke eine Community für Teamplay, neue Kontakte,
+            gemeinsame Gaming-Momente und Zusammenhalt.
+          </p>
+
+          <div class="hero-buttons">
+            <a class="btn btn-primary"
+               href="https://discord.gg/S5vSpGY2ZW"
+               target="_blank" rel="noopener">
+              Discord beitreten ↗
+            </a>
+
+            <a class="btn btn-secondary" href="#community">
+              Community entdecken ↓
+            </a>
+          </div>
+
+        </div>
       </div>
-      <div class="card">
-        <h3>Dead by Daylight</h3>
-        <p>Gemeinsame Runden, spannende Matches und Community-Abende.</p>
+    </section>
+
+    <!-- COMMUNITY HIGHLIGHTS -->
+
+    <section class="intro">
+      <div class="container intro-grid">
+
+        <article class="intro-card">
+          <div class="icon-box">♟</div>
+          <div>
+            <h3>Starke Community</h3>
+            <p>Gemeinsam spielen, neue Leute kennenlernen und zusammenhalten.</p>
+          </div>
+        </article>
+
+        <article class="intro-card">
+          <div class="icon-box">🎮</div>
+          <div>
+            <h3>Verschiedene Games</h3>
+            <p>Von Overwatch bis Dead by Daylight – gemeinsam in die nächste Runde.</p>
+          </div>
+        </article>
+
+        <article class="intro-card">
+          <div class="icon-box">◈</div>
+          <div>
+            <h3>Support & Team</h3>
+            <p>Ein engagiertes Team und Ansprechpartner bei Fragen und Problemen.</p>
+          </div>
+        </article>
+
       </div>
-      <div class="card">
-        <h3>Community</h3>
-        <p>Neue Menschen kennenlernen und gemeinsam Zeit verbringen.</p>
+    </section>
+
+    <!-- GAMES -->
+
+    <section class="section" id="games">
+      <div class="container">
+
+        <div class="section-title">
+          <div class="eyebrow">UNSERE SPIELWELT</div>
+          <h2>Unsere Gaming-<span>Schwerpunkte</span></h2>
+          <p>Diese Games stehen bei Vertex 3 besonders im Fokus.</p>
+          <div class="title-line"></div>
+        </div>
+
+        <div class="games-grid">
+
+          <article class="game-card overwatch">
+            <div class="game-info">
+              <span class="tag">TEAMPLAY · ACTION</span>
+              <h3>Overwatch</h3>
+              <p>Zusammen Strategien entwickeln, als Team antreten und Siege feiern.</p>
+            </div>
+          </article>
+
+          <article class="game-card dbd">
+            <div class="game-info">
+              <span class="tag">HORROR · SURVIVAL</span>
+              <h3>Dead by Daylight</h3>
+              <p>Gemeinsam überleben, spannende Runden erleben und den Nervenkitzel genießen.</p>
+            </div>
+          </article>
+
+        </div>
       </div>
+    </section>
+
+    <!-- COMMUNITY LINKS -->
+
+    <section class="section" id="community">
+      <div class="container">
+
+        <div class="section-title">
+          <div class="eyebrow">ENTDECKE VERTEX 3</div>
+          <h2>Unsere <span>Community</span></h2>
+          <p>Alles Wichtige rund um unseren Server auf einen Blick.</p>
+          <div class="title-line"></div>
+        </div>
+
+        <div class="community-grid">
+
+          <article class="community-card">
+            <div class="icon-box">♛</div>
+            <h3>Unser Team</h3>
+            <p>Lerne die Menschen kennen, die Vertex 3 organisieren und unterstützen.</p>
+            <a class="text-link" href="team.html">Team kennenlernen →</a>
+          </article>
+
+          <article class="community-card">
+            <div class="icon-box">◈</div>
+            <h3>Regeln & Miteinander</h3>
+            <p>Ein respektvoller Umgang ist die Grundlage unserer Community.</p>
+            <a class="text-link" href="rules.html">Regeln ansehen →</a>
+          </article>
+
+          <article class="community-card">
+            <div class="icon-box">✉</div>
+            <h3>Support & Tickets</h3>
+            <p>Du hast eine Frage oder benötigst Hilfe? Hier findest du unseren Support.</p>
+            <a class="text-link" href="tickets.html">Zum Support →</a>
+          </article>
+
+          <article class="community-card">
+            <div class="icon-box">♧</div>
+            <h3>Partnerschaften</h3>
+            <p>Du betreibst einen eigenen Server? Wir freuen uns auf neue Kooperationen.</p>
+            <a class="text-link" href="partners.html">Partner werden →</a>
+          </article>
+
+          <article class="community-card">
+            <div class="icon-box">🎮</div>
+            <h3>Unsere Games</h3>
+            <p>Entdecke unsere Gaming-Schwerpunkte und gemeinsame Spielmöglichkeiten.</p>
+            <a class="text-link" href="games.html">Games entdecken →</a>
+          </article>
+
+          <article class="community-card">
+            <div class="icon-box">▶</div>
+            <h3>Unsere Streamer</h3>
+            <p>Entdecke unsere Streamer und schau bei ihren Kanälen vorbei.</p>
+            <a class="text-link" href="streamers.html">Streamer ansehen →</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCORD CALL TO ACTION -->
+
+    <section class="container">
+      <div class="join-banner">
+        <div class="eyebrow">DEIN PLATZ IST NOCH FREI</div>
+        <h2>Werde Teil von <span>Vertex 3</span></h2>
+        <p>
+          Lerne unsere Community kennen und erlebe Gaming gemeinsam
+          mit anderen Spielern.
+        </p>
+
+        <a class="btn btn-primary"
+           href="https://discord.gg/S5vSpGY2ZW"
+           target="_blank" rel="noopener">
+          Jetzt Discord beitreten ↗
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+
+      <div>
+        <a class="logo" href="index.html">
+          <span class="logo-mark">V3</span>
+          VERTEX <span>3</span>
+        </a>
+        <p style="margin-top: 10px;">© 2026 Vertex 3 – Gaming Community</p>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="team.html">Team</a>
+        <a href="rules.html">Regeln</a>
+        <a href="partners.html">Partner</a>
+        <a href="https://discord.gg/S5vSpGY2ZW" target="_blank" rel="noopener">Discord</a>
+      </div>
+
     </div>
-  </section>
-
-  <section>
-    <h2>Unsere Bereiche</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Unser Team</h3>
-        <p>Lerne die Menschen hinter Vertex 3 kennen.</p>
-        <a href="team.html">Team ansehen →</a>
-      </div>
-      <div class="card">
-        <h3>Ticket-System</h3>
-        <p>Du brauchst Unterstützung oder hast ein Anliegen?</p>
-        <a href="tickets.html">Zum Support →</a>
-      </div>
-      <div class="card">
-        <h3>Regeln</h3>
-        <p>Informiere dich über unsere Regeln und das Strike-System.</p>
-        <a href="rules.html">Regeln ansehen →</a>
-      </div>
-      <div class="card">
-        <h3>Partnerschaften</h3>
-        <p>Du möchtest mit Vertex 3 zusammenarbeiten?</p>
-        <a href="partners.html">Mehr erfahren →</a>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Ein Teil der Community werden?</h2>
-    <div class="notice">
-      Wir freuen uns über neue Mitglieder, neue Ideen
-      und Menschen, die unsere Community bereichern möchten.
-      Schau gerne bei uns vorbei!
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  © 2026 Vertex 3 · Gaming Community
-  <br>
-  Stay connected. Stay Vertex.
-</footer>
+  </footer>
 
 </body>
 </html>
