@@ -329,4 +329,68 @@
 </footer>
 
 </body>
+  
+<script>
+const TEAM_API = "http://78.154.103.55:9403/api/team";
+
+async function loadVertexTeam() {
+  try {
+    const response = await fetch(TEAM_API);
+    if (!response.ok) throw new Error("API nicht erreichbar");
+
+    const members = await response.json();
+
+    const section = document.createElement("section");
+    section.id = "discord-live-team";
+    section.innerHTML = `
+      <h2>Unser Team – Live-Status</h2>
+      <p>Aktueller Discord-Status</p>
+      <div id="discord-team-list"></div>
+    `;
+
+    document.querySelector("main").appendChild(section);
+
+    const list = section.querySelector("#discord-team-list");
+
+    members.forEach(member => {
+      const card = document.createElement("article");
+      card.style.cssText =
+        "display:flex;align-items:center;gap:14px;padding:14px;margin:12px 0;background:#19191f;border:1px solid #34313c;border-radius:12px";
+
+      const avatar = document.createElement("img");
+      avatar.src = member.avatar;
+      avatar.alt = "";
+      avatar.style.cssText =
+        "width:52px;height:52px;border-radius:50%;object-fit:cover";
+
+      const info = document.createElement("div");
+      const name = document.createElement("strong");
+      name.textContent = member.displayName || member.username;
+
+      const role = document.createElement("div");
+      role.textContent = member.role;
+
+      const status = document.createElement("div");
+      const labels = {
+        online: "🟢 Online",
+        idle: "🌙 Abwesend",
+        dnd: "🔴 Bitte nicht stören",
+        offline: "⚫ Offline"
+      };
+      status.textContent = labels[member.status] || "⚫ Offline";
+
+      info.append(name, role, status);
+      card.append(avatar, info);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Teamdaten konnten nicht geladen werden:", error);
+  }
+}
+
+loadVertexTeam();
+setInterval(loadVertexTeam, 60000);
+</script>
+
 </html>
