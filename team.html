@@ -39,10 +39,9 @@ nav {
 .logo {
   font-size: 27px;
   font-weight: 800;
-  letter-spacing: 1px;
 }
 
-.logo span { color: #9a6bd0; }
+.logo span { color: #a56be0; }
 
 .links {
   display: flex;
@@ -52,36 +51,36 @@ nav {
   font-size: 14px;
 }
 
-.links a:hover,
-.links .active { color: #bd91ef; }
+.links .active,
+.links a:hover { color: #bd91ef; }
 
 main {
-  width: min(1120px, 90%);
+  width: min(1120px, 92%);
   margin: 42px auto 70px;
 }
 
 .hero {
   text-align: center;
-  padding: 48px 24px;
-  border: 1px solid #393442;
-  border-radius: 22px;
+  padding: 45px 20px;
   background: #1a1921;
+  border: 1px solid #393442;
+  border-radius: 20px;
   margin-bottom: 42px;
 }
 
 .eyebrow {
-  color: #a77bd9;
+  color: #b77be8;
   letter-spacing: 4px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: bold;
 }
 
 h1 {
-  font-size: clamp(36px, 7vw, 58px);
-  margin: 12px 0;
+  font-size: clamp(36px, 7vw, 55px);
+  margin: 10px 0;
 }
 
-h1 span { color: #9a6bd0; }
+h1 span { color: #a56be0; }
 
 .hero p {
   color: #b9b4c1;
@@ -91,17 +90,39 @@ h1 span { color: #9a6bd0; }
 
 .section { margin: 38px 0; }
 
-h2 {
-  font-size: 25px;
-  margin-bottom: 18px;
-  border-left: 4px solid #9a6bd0;
-  padding-left: 13px;
+.section-heading {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 20px;
+  margin-bottom: 14px;
+  border: 1px solid #76529b;
+  border-radius: 13px;
+  background: linear-gradient(110deg, #261832, #191720 65%);
 }
+
+.section-heading h2 {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 4px solid #a56be0;
+  font-size: 23px;
+}
+
+.section-heading ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #d0cbd8;
+  font-size: 13px;
+  columns: 2;
+}
+
+.section-heading li { margin: 2px 0; }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
 .member {
@@ -115,20 +136,8 @@ h2 {
   min-width: 0;
 }
 
-.member h3 {
-  margin: 0 0 5px;
-  font-size: 18px;
-  overflow-wrap: anywhere;
-}
-
-.owner {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 22px;
-  background: #1b1a22;
-  border: 1px solid #403a4b;
-  border-radius: 15px;
+.member:hover {
+  border-color: #8056aa;
 }
 
 .avatar {
@@ -137,8 +146,16 @@ h2 {
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid #a477d5;
-  flex-shrink: 0;
   background: #30243d;
+  flex-shrink: 0;
+}
+
+.member-info { min-width: 0; }
+
+.member h3 {
+  margin: 0 0 5px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
 }
 
 .role {
@@ -146,24 +163,18 @@ h2 {
   background: #7950a6;
   color: white;
   border-radius: 30px;
-  padding: 3px 12px;
-  font-size: 12px;
+  padding: 3px 11px;
+  font-size: 11px;
   font-weight: bold;
-}
-
-.description {
-  color: #bcb7c5;
-  font-size: 14px;
-  margin: 8px 0 0;
 }
 
 .status {
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #bcb7c5;
-  font-size: 13px;
-  margin-top: 8px;
+  color: #c5c0cc;
+  font-size: 12px;
+  margin-top: 7px;
 }
 
 .dot {
@@ -171,7 +182,6 @@ h2 {
   height: 9px;
   border-radius: 50%;
   background: #777;
-  display: inline-block;
 }
 
 .online .dot { background: #35c979; }
@@ -179,21 +189,29 @@ h2 {
 .dnd .dot { background: #e05252; }
 .offline .dot { background: #777; }
 
-.owner-info { flex: 1; }
-
-.owner-description {
-  max-width: 470px;
+.tasks {
+  border-left: 1px solid #51445f;
+  padding-left: 15px;
+  margin-left: auto;
+  min-width: 135px;
   color: #bcb7c5;
-  font-size: 14px;
+  font-size: 12px;
 }
 
+.tasks ul {
+  padding-left: 16px;
+  margin: 0;
+}
+
+.tasks li { margin: 3px 0; }
+
 .empty {
-  color: #898392;
+  color: #9992a2;
   background: #19181f;
   border: 1px solid #34313c;
   border-radius: 12px;
-  padding: 16px;
-  font-size: 14px;
+  padding: 15px;
+  font-size: 13px;
 }
 
 #connection-status {
@@ -212,16 +230,34 @@ footer {
 
 footer strong { color: #eeeaf4; }
 
-@media (max-width: 650px) {
-  header { padding: 16px 5%; }
+@media (max-width: 750px) {
+  .section-heading {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .section-heading ul { columns: 1; }
+
+  .grid { grid-template-columns: 1fr; }
+
+  .member {
+    flex-wrap: wrap;
+  }
+
+  .tasks {
+    width: 100%;
+    margin-left: 84px;
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 500px) {
   nav { align-items: flex-start; }
   .logo { font-size: 23px; }
   .links { gap: 12px; font-size: 13px; }
-  main { width: 92%; margin-top: 25px; }
-  .hero { padding: 35px 17px; }
-  .grid { grid-template-columns: 1fr; }
-  .owner { gap: 14px; padding: 17px; }
-  .avatar { width: 58px; height: 58px; }
+  main { margin-top: 25px; }
+  .hero { padding: 32px 16px; }
 }
 </style>
 </head>
@@ -250,42 +286,67 @@ footer strong { color: #eeeaf4; }
   <h1>Unser <span>Team</span></h1>
   <p>
     Lerne das Team von Vertex 3 kennen.
-    Unsere Teamübersicht wird direkt mit Discord synchronisiert.
+    Gemeinsam sorgen wir für eine aktive, faire und freundliche Community.
   </p>
 </section>
 
 <section class="section">
-  <h2>Serverleitung</h2>
-  <div id="owner-list">
-    <article class="owner">
-      <div class="avatar" style="display:grid;place-items:center">V</div>
-      <div class="owner-info">
-        <h3>VARBEX</h3>
-        <span class="role">Serverbesitzer</span>
-        <p class="description">Verantwortlich für die Leitung von Vertex 3 und die Weiterentwicklung der Community.</p>
-        <div class="status offline"><span class="dot"></span> Status wird geladen ...</div>
-      </div>
-    </article>
+  <div class="section-heading">
+    <h2>Serverleitung</h2>
+    <ul>
+      <li>Server organisieren und weiterentwickeln</li>
+      <li>Wichtige Entscheidungen treffen</li>
+      <li>Team koordinieren</li>
+    </ul>
   </div>
+  <div id="owner-list"></div>
 </section>
 
 <section class="section">
-  <h2>Administration</h2>
+  <div class="section-heading">
+    <h2>Administration</h2>
+    <ul>
+      <li>Servereinstellungen verwalten</li>
+      <li>Team und Abläufe organisieren</li>
+      <li>Technische Probleme lösen</li>
+    </ul>
+  </div>
   <div class="grid" id="admin-list"></div>
 </section>
 
 <section class="section">
-  <h2>Moderation</h2>
+  <div class="section-heading">
+    <h2>Moderation</h2>
+    <ul>
+      <li>Regeln durchsetzen</li>
+      <li>Konflikte klären</li>
+      <li>Für ein faires Miteinander sorgen</li>
+    </ul>
+  </div>
   <div class="grid" id="mod-list"></div>
 </section>
 
 <section class="section">
-  <h2>Support</h2>
+  <div class="section-heading">
+    <h2>Support</h2>
+    <ul>
+      <li>Fragen beantworten</li>
+      <li>Bei Problemen helfen</li>
+      <li>Tickets bearbeiten</li>
+    </ul>
+  </div>
   <div class="grid" id="support-list"></div>
 </section>
 
 <section class="section">
-  <h2>Streamer</h2>
+  <div class="section-heading">
+    <h2>Streamer</h2>
+    <ul>
+      <li>Community-Streams gestalten</li>
+      <li>Gaming-Runden begleiten</li>
+      <li>Vertex 3 präsentieren</li>
+    </ul>
+  </div>
   <div class="grid" id="streamer-list"></div>
 </section>
 
@@ -303,26 +364,53 @@ footer strong { color: #eeeaf4; }
 const TEAM_API =
   "https://vertex3-api.snowishow3.workers.dev/api/team";
 
-const statusLabels = {
+const taskLists = {
+  owner: [
+    "Serverleitung",
+    "Entscheidungen",
+    "Teamkoordination"
+  ],
+  admin: [
+    "Verwaltung",
+    "Organisation",
+    "Technische Hilfe"
+  ],
+  mod: [
+    "Regeln überwachen",
+    "Konflikte klären",
+    "Community schützen"
+  ],
+  support: [
+    "Fragen beantworten",
+    "Probleme lösen",
+    "Tickets bearbeiten"
+  ],
+  streamer: [
+    "Streams gestalten",
+    "Community erreichen",
+    "Events begleiten"
+  ]
+};
+
+const roleNames = {
   online: "Online",
   idle: "Abwesend",
   dnd: "Bitte nicht stören",
   offline: "Offline"
 };
 
-function getStatus(member) {
-  const status = member.status || "offline";
-  const label = statusLabels[status] || "Offline";
+function statusHTML(status) {
+  const value = roleNames[status] ? status : "offline";
 
   return `
-    <div class="status ${status}">
+    <div class="status ${value}">
       <span class="dot"></span>
-      ${label}
+      ${roleNames[value]}
     </div>
   `;
 }
 
-function createCard(member) {
+function createMemberCard(member, tasks, fixedName) {
   const card = document.createElement("article");
   card.className = "member";
 
@@ -331,91 +419,69 @@ function createCard(member) {
   avatar.src = member.avatar;
   avatar.alt = "Discord-Profilbild";
   avatar.onerror = () => {
-    avatar.style.display = "none";
+    avatar.style.visibility = "hidden";
   };
 
   const info = document.createElement("div");
+  info.className = "member-info";
 
   const name = document.createElement("h3");
-  name.textContent = member.displayName || member.username;
+  name.textContent =
+    fixedName || member.displayName || member.username;
 
   const role = document.createElement("span");
   role.className = "role";
-  role.textContent = member.role;
+  role.textContent = fixedName
+    ? "Serverbesitzer"
+    : member.role;
 
   info.append(name, role);
 
   const status = document.createElement("div");
-  status.innerHTML = getStatus(member);
-
+  status.innerHTML = statusHTML(member.status);
   info.append(status.firstElementChild);
-  card.append(avatar, info);
+
+  const taskBox = document.createElement("div");
+  taskBox.className = "tasks";
+
+  const taskList = document.createElement("ul");
+
+  tasks.forEach(task => {
+    const item = document.createElement("li");
+    item.textContent = task;
+    taskList.append(item);
+  });
+
+  taskBox.append(taskList);
+
+  card.append(avatar, info, taskBox);
 
   return card;
 }
 
-function showEmpty(id) {
-  const container = document.getElementById(id);
-  container.innerHTML =
-    '<div class="empty">Aktuell keine Mitglieder in diesem Bereich.</div>';
-}
-
-function renderGroup(id, members) {
+function renderGroup(id, members, tasks) {
   const container = document.getElementById(id);
   container.replaceChildren();
 
   if (!members.length) {
-    showEmpty(id);
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent =
+      "Aktuell keine Mitglieder in diesem Bereich.";
+    container.append(empty);
     return;
   }
 
   members.forEach(member => {
-    container.appendChild(createCard(member));
+    container.append(
+      createMemberCard(member, tasks)
+    );
   });
 }
 
-function renderOwner(owner) {
-  const container = document.getElementById("owner-list");
-
-  if (!owner) {
-    return;
-  }
-
-  container.replaceChildren();
-
-  const card = document.createElement("article");
-  card.className = "owner";
-
-  const avatar = document.createElement("img");
-  avatar.className = "avatar";
-  avatar.src = owner.avatar;
-  avatar.alt = "VARBEX Profilbild";
-
-  const info = document.createElement("div");
-  info.className = "owner-info";
-
-  const name = document.createElement("h3");
-  name.textContent = owner.displayName || owner.username;
-
-  const role = document.createElement("span");
-  role.className = "role";
-  role.textContent = "Serverbesitzer";
-
-  const description = document.createElement("p");
-  description.className = "owner-description";
-  description.textContent =
-    "Verantwortlich für die Leitung von Vertex 3, die Weiterentwicklung der Community, wichtige Entscheidungen und die Organisation des Servers.";
-
-  const status = document.createElement("div");
-  status.innerHTML = getStatus(owner);
-
-  info.append(name, role, description, status.firstElementChild);
-  card.append(avatar, info);
-  container.appendChild(card);
-}
-
 async function loadTeam() {
-  const connection = document.getElementById("connection-status");
+  const connection =
+    document.getElementById("connection-status");
 
   try {
     const response = await fetch(TEAM_API);
@@ -427,7 +493,6 @@ async function loadTeam() {
     const members = await response.json();
 
     const owner = members.find(member =>
-      member.username.toLowerCase() === "varbex" ||
       member.role === "SB - Server - Besitzer"
     );
 
@@ -448,17 +513,33 @@ async function loadTeam() {
       /stream|twitch/i.test(member.role)
     );
 
-    renderOwner(owner);
-    renderGroup("admin-list", admins);
-    renderGroup("mod-list", moderators);
-    renderGroup("support-list", supporters);
-    renderGroup("streamer-list", streamers);
+    const ownerContainer =
+      document.getElementById("owner-list");
+
+    ownerContainer.replaceChildren();
+
+    if (owner) {
+      ownerContainer.append(
+        createMemberCard(owner, taskLists.owner, "VARBEX")
+      );
+    } else {
+      const empty = document.createElement("div");
+      empty.className = "empty";
+      empty.textContent =
+        "Serverbesitzer konnte nicht geladen werden.";
+      ownerContainer.append(empty);
+    }
+
+    renderGroup("admin-list", admins, taskLists.admin);
+    renderGroup("mod-list", moderators, taskLists.mod);
+    renderGroup("support-list", supporters, taskLists.support);
+    renderGroup("streamer-list", streamers, taskLists.streamer);
 
     connection.textContent =
       "Discord verbunden · Teamdaten aktuell";
 
   } catch (error) {
-    console.error("Team konnte nicht geladen werden:", error);
+    console.error(error);
     connection.textContent =
       "Discord-Verbindung momentan nicht verfügbar.";
   }
