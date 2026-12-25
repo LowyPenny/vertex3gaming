@@ -1,0 +1,556 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c0b10">
+  <title>Partner | Vertex 3</title>
+
+  <style>
+    :root {
+      --bg: #0c0b10;
+      --panel: #15131b;
+      --panel-light: #1d1925;
+      --border: #34303d;
+      --purple: #a855df;
+      --purple-light: #c17bea;
+      --text: #f5f2f8;
+      --muted: #aaa4b4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      min-height: 72px;
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 1px solid var(--border);
+      background: #111017;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--purple);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #d7d1df;
+      font-size: 14px;
+      transition: color .2s;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: var(--purple-light);
+    }
+
+    main {
+      width: min(1100px, 90%);
+      margin: 35px auto 70px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      padding: 55px 25px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background:
+        radial-gradient(ellipse at 50% 110%, #52266b55, transparent 55%),
+        linear-gradient(135deg, #17131e, #100e15);
+    }
+
+    .eyebrow {
+      color: var(--purple-light);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 56px);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    h1 span {
+      color: var(--purple-light);
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      color: #d0cbd6;
+      font-size: 16px;
+    }
+
+    .section-heading {
+      margin: 28px 0 17px;
+      padding: 13px 18px;
+      border: 1px solid #74428d;
+      border-radius: 13px;
+      background: #17131d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .section-heading h2 {
+      font-size: 20px;
+      border-left: 4px solid var(--purple);
+      padding-left: 12px;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .criteria {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .criterion {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      min-height: 155px;
+    }
+
+    .criterion .number {
+      color: var(--purple-light);
+      font-size: 29px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .criterion h3 {
+      font-size: 17px;
+      margin-bottom: 7px;
+    }
+
+    .criterion p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .criterion strong {
+      color: var(--purple-light);
+    }
+
+    .form-panel {
+      padding: 25px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 17px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    label span {
+      color: #ef7777;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 13px 14px;
+      color: var(--text);
+      background: var(--panel-light);
+      border: 1px solid #554b60;
+      border-radius: 9px;
+      outline: none;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 2px #a855df22;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #938b9e;
+    }
+
+    textarea {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .form-note {
+      margin-top: 20px;
+      padding: 13px 15px;
+      border-left: 3px solid var(--purple);
+      background: #21182a;
+      color: #c9c0d2;
+      font-size: 13px;
+      border-radius: 5px;
+    }
+
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .submit-button {
+      border: 0;
+      border-radius: 30px;
+      padding: 13px 25px;
+      background: linear-gradient(110deg, #9145c2, #b45bdc);
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s, filter .2s;
+    }
+
+    .submit-button:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.12);
+    }
+
+    #formStatus {
+      color: var(--purple-light);
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 750px) {
+      header {
+        flex-direction: column;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 15px;
+      }
+
+      .criteria {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .form-panel {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <a class="logo" href="index.html"><span>V</span> VERTEX 3</a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="team.html">Team</a>
+      <a href="tickets.html">Tickets</a>
+      <a href="rules.html">Regeln</a>
+      <a href="partners.html" class="active">Partner</a>
+      <a href="games.html">Games</a>
+      <a href="streamers.html">Streamer</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="eyebrow">GAMING · COMMUNITY · ZUSAMMENHALT</div>
+      <h1>Unsere <span>Partner</span></h1>
+      <p>
+        Werde Partner von Vertex 3 und wachse gemeinsam mit uns.
+        Starke Server, aktive Communities und gegenseitige Unterstützung –
+        das ist unser Ziel.
+      </p>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>Partnerschaft – Informationen</h2>
+        <p>Diese Voraussetzungen gelten für eine Partnerschaft mit Vertex 3.</p>
+      </div>
+
+      <div class="criteria">
+
+        <article class="criterion">
+          <div class="number">115+</div>
+          <h3>Mitgliederzahl</h3>
+          <p>
+            Dein Discord-Server muss mindestens
+            <strong>115 Mitglieder</strong> haben.
+          </p>
+        </article>
+
+        <article class="criterion">
+          <div class="number">Max. 5</div>
+          <h3>Teamgröße</h3>
+          <p>
+            Auf deinem Server sollten maximal
+            <strong>5 Teammitglieder</strong> tätig sein.
+          </p>
+        </article>
+
+        <article class="criterion">
+          <div class="number">10–20</div>
+          <h3>Aktivität & Unterstützung</h3>
+          <p>
+            Es sollte realistisch sein, dass
+            <strong>10 bis 20 neue Mitglieder</strong>
+            über euren Server zu Vertex 3 kommen.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>Partnerbewerbung</h2>
+        <p>Stelle hier deine Anfrage für eine Zusammenarbeit.</p>
+      </div>
+
+      <div class="form-panel">
+        <form id="partnerForm">
+
+          <div class="form-grid">
+
+            <div class="field">
+              <label for="discordName">Dein Discord-Name <span>*</span></label>
+              <input
+                id="discordName"
+                name="discordName"
+                type="text"
+                placeholder="z. B. Max"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="serverName">Servername <span>*</span></label>
+              <input
+                id="serverName"
+                name="serverName"
+                type="text"
+                placeholder="Name deines Servers"
+                required
+              >
+            </div>
+
+            <div class="field full">
+              <label for="invite">Discord-Einladungslink <span>*</span></label>
+              <input
+                id="invite"
+                name="invite"
+                type="url"
+                placeholder="https://discord.gg/deinserver"
+                pattern="https?://(www\.)?(discord\.gg|discord\.com/invite)/.+"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="members">Mitgliederzahl <span>*</span></label>
+              <input
+                id="members"
+                name="members"
+                type="number"
+                min="115"
+                placeholder="z. B. 150"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="staff">Anzahl Teammitglieder <span>*</span></label>
+              <input
+                id="staff"
+                name="staff"
+                type="number"
+                min="0"
+                max="5"
+                placeholder="z. B. 4"
+                required
+              >
+            </div>
+
+            <div class="field">
+              <label for="expected">Erwartete neue Mitglieder <span>*</span></label>
+              <input
+                id="expected"
+                name="expected"
+                type="number"
+                min="10"
+                max="20"
+                placeholder="z. B. 15"
+                required
+              >
+            </div>
+
+            <div class="field full">
+              <label for="description">Stell deinen Server kurz vor <span>*</span></label>
+              <textarea
+                id="description"
+                name="description"
+                placeholder="Erzähle uns etwas über deinen Server, eure Community und eure Aktivitäten ..."
+                required
+              ></textarea>
+            </div>
+
+            <div class="field full">
+              <label for="reason">Warum möchtest du mit Vertex 3 zusammenarbeiten? <span>*</span></label>
+              <textarea
+                id="reason"
+                name="reason"
+                placeholder="Was spricht für eine Partnerschaft? Wie können beide Communities voneinander profitieren?"
+                required
+              ></textarea>
+            </div>
+
+          </div>
+
+          <div class="form-note">
+            Mit dem Absenden bestätigst du, dass deine Angaben stimmen
+            und dein Server die genannten Partnerschaftsvoraussetzungen erfüllt.
+          </div>
+
+          <div class="form-footer">
+            <span id="formStatus">
+              * Pflichtfelder müssen ausgefüllt werden.
+            </span>
+
+            <button class="submit-button" type="submit">
+              Anfrage vorbereiten
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Vertex 3 – Gaming Community
+  </footer>
+
+  <script>
+    const form = document.getElementById("partnerForm");
+    const status = document.getElementById("formStatus");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const members = Number(document.getElementById("members").value);
+      const staff = Number(document.getElementById("staff").value);
+      const expected = Number(document.getElementById("expected").value);
+
+      if (members < 115) {
+        status.textContent = "Dein Server benötigt mindestens 115 Mitglieder.";
+        return;
+      }
+
+      if (staff > 5) {
+        status.textContent = "Dein Server darf maximal 5 Teammitglieder haben.";
+        return;
+      }
+
+      if (expected < 10 || expected > 20) {
+        status.textContent = "Bitte gib eine realistische Zahl zwischen 10 und 20 an.";
+        return;
+      }
+
+      status.textContent =
+        "Formular geprüft! Der Versand wird im nächsten Schritt mit dem Discord-Bot verbunden.";
+    });
+  </script>
+
+</body>
+</html>
