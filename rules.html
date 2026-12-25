@@ -1,0 +1,779 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100919">
+<title>Regelwerk | Vertex 3</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #f1eff5;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  background:
+    radial-gradient(ellipse at 12% 35%,rgba(116,35,177,.22),transparent 38%),
+    radial-gradient(ellipse at 90% 15%,rgba(91,28,148,.20),transparent 35%),
+    linear-gradient(145deg,#0b0812,#10091b 55%,#090710);
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* NAVIGATION */
+
+header {
+  position: relative;
+  z-index: 5;
+  min-height: 72px;
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(13,9,20,.96);
+  border-bottom: 1px solid rgba(177,82,235,.35);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#e0c3ff,#a23ce0 65%,#57158f);
+  box-shadow: 0 0 22px #a64de055;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 21px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #d7d0df;
+  font-size: 14px;
+}
+
+nav a:hover,
+nav a.active {
+  color: #ce8aff;
+}
+
+nav a.active {
+  border-bottom: 2px solid #b85bea;
+  padding-bottom: 7px;
+}
+
+.discord {
+  padding: 10px 16px;
+  border-radius: 9px;
+  background: linear-gradient(110deg,#7730b1,#a64de0);
+  color: white;
+  font-weight: bold;
+}
+
+/* BANNER */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #8e42bd66;
+  background:
+    radial-gradient(ellipse at 75% 65%,#9d38e04d,transparent 30%),
+    linear-gradient(110deg,#100919,#29113b 55%,#100919);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 150px;
+  opacity: .7;
+  background: #29113b;
+  clip-path: polygon(0 100%,0 70%,13% 38%,25% 68%,42% 15%,55% 60%,70% 22%,85% 65%,100% 30%,100% 100%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: min(1120px,90%);
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 30px 0;
+}
+
+.eyebrow {
+  color: #d18aff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  margin: 5px 0 10px;
+  font-size: clamp(36px,5vw,53px);
+  line-height: 1.1;
+}
+
+.hero h1 span {
+  color: #bd65ed;
+}
+
+.hero p {
+  max-width: 590px;
+  color: #d4c9df;
+  margin: 0;
+}
+
+.hero-logo {
+  width: 125px;
+  height: 125px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 3px solid #b448ed;
+  border-radius: 50%;
+  font-size: 48px;
+  font-weight: 900;
+  font-style: italic;
+  text-shadow: 0 0 20px #c05cff;
+  box-shadow: 0 0 25px #a43be966,inset 0 0 25px #a43be933;
+}
+
+/* LAYOUT */
+
+main {
+  width: min(1120px,90%);
+  margin: 32px auto 70px;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.panel {
+  background: rgba(25,19,33,.94);
+  border: 1px solid #76529b;
+  border-radius: 15px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 18px;
+  border-bottom: 1px solid #49335d;
+  background: linear-gradient(110deg,#291638,#191320);
+}
+
+.panel-title .symbol {
+  color: #c77af2;
+  font-size: 23px;
+}
+
+.panel-title h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.panel-content {
+  padding: 17px;
+}
+
+/* EINZELNE REGELN */
+
+.rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 14px;
+  margin-bottom: 10px;
+  border: 1px solid #403449;
+  border-radius: 12px;
+  background: #1b1722;
+  transition: border-color .2s,background .2s;
+}
+
+.rule:hover {
+  border-color: #9c58c5;
+  background: #21182b;
+}
+
+.rule-number {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#8d32bd,#542078);
+  color: white;
+  font-weight: bold;
+}
+
+.rule h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.rule p {
+  margin: 0;
+  color: #c9c1d2;
+  font-size: 13px;
+}
+
+/* WERBEVERBOT */
+
+.advertising {
+  border: 1px solid #d94b58;
+  background: linear-gradient(145deg,#35151e,#21131d);
+  box-shadow: 0 0 22px rgba(220,50,65,.09);
+}
+
+.advertising .panel-title {
+  background: rgba(170,35,50,.18);
+  border-color: #8d3546;
+}
+
+.advertising .symbol {
+  color: #ff6878;
+}
+
+.warning-text {
+  color: #fff;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.advertising ul {
+  padding-left: 20px;
+  color: #e6dce2;
+  font-size: 13px;
+}
+
+.advertising li {
+  margin: 6px 0;
+}
+
+/* STRIKE SYSTEM */
+
+.strike-row {
+  display: grid;
+  grid-template-columns: 65px 1fr;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid #45364e;
+}
+
+.strike-row:last-child {
+  border-bottom: 0;
+}
+
+.strike-dots {
+  color: #bd55f0;
+  font-size: 19px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.strike-row strong {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.strike-row p {
+  color: #c9c1d2;
+  font-size: 13px;
+  margin: 0;
+}
+
+.note {
+  padding: 14px;
+  margin-top: 12px;
+  border: 1px solid #59416f;
+  border-radius: 11px;
+  background: #20172b;
+  color: #d5c9e0;
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 27px 5%;
+  text-align: center;
+  color: #aaa1b3;
+  border-top: 1px solid #49335d;
+}
+
+footer strong {
+  color: white;
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+  header {
+    flex-direction: column;
+  }
+
+  nav {
+    gap: 13px;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-logo {
+    width: 90px;
+    height: 90px;
+    font-size: 37px;
+  }
+}
+
+@media(max-width:520px) {
+  .hero-inner {
+    align-items: flex-start;
+  }
+
+  .hero-logo {
+    width: 65px;
+    height: 65px;
+    font-size: 28px;
+  }
+
+  main {
+    width: 93%;
+    margin-top: 22px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .panel-content {
+    padding: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="index.html">
+    <span class="brand-mark">V3</span>
+    Vertex 3
+  </a>
+
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="team.html">Team</a>
+    <a href="tickets.html">Tickets</a>
+    <a class="active" href="rules.html">Regeln</a>
+    <a href="partners.html">Partner</a>
+    <a href="games.html">Games</a>
+    <a href="streamers.html">Streamer</a>
+    <a class="discord" href="https://discord.gg/S5vSpGY2ZW" target="_blank" rel="noopener">Discord ↗</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">VERTEX 3 – COMMUNITY</div>
+      <h1>Unser <span>Regelwerk</span></h1>
+      <p>
+        Damit unsere Community ein angenehmer, fairer und
+        sicherer Ort bleibt, gelten auf dem gesamten Vertex 3
+        Discord-Server die folgenden Regeln.
+      </p>
+    </div>
+
+    <div class="hero-logo">V3</div>
+  </div>
+</section>
+
+<main>
+
+<div class="content-grid">
+
+<!-- LINKER BEREICH -->
+
+<div>
+
+<section class="panel">
+  <div class="panel-title">
+    <span class="symbol">▤</span>
+    <h2>Das vollständige Regelwerk</h2>
+  </div>
+
+  <div class="panel-content">
+
+    <article class="rule">
+      <span class="rule-number">1</span>
+      <div>
+        <h3>Respektvoller Umgang</h3>
+        <p>
+          Behandle alle Mitglieder respektvoll und freundlich.
+          Beleidigungen, Provokationen, Mobbing, persönliche Angriffe
+          und absichtliches Provozieren sind nicht erlaubt.
+          Jeder soll sich bei Vertex 3 willkommen fühlen.
+        </p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <span class="rule-number">2</span>
+      <div>
+        <h3>Sprache und Kommunikation</h3>
+        <p>
+          Achte auf eine angemessene Ausdrucksweise.
+          Spam, Nachrichtenfluten, Capslock-Dauerfeuer,
+          sinnlose Markierungen und das Stören von Unterhaltungen
+          sind untersagt. Nutze die passenden Kanäle für deine Themen.
+        </p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <span class="rule-number">3</span>
+      <div>
+        <h3>Diskriminierung und Hass</h3>
+        <p>
+          Rassismus, Sexismus, Homophobie, Extremismus,
+          menschenverachtende Aussagen und jegliche Form
+          von Diskriminierung werden nicht toleriert.
+          Auch vermeintliche Witze sind keine Rechtfertigung.
+        </p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <span class="rule-number">4</span>
+      <div>
+        <h3>Werbung und Fremdwerbung</h3>
+        <p>
+          Werbung für andere Discord-Server ist auf dem gesamten
+          Vertex 3 Server strengstens verboten. Das gilt ausdrücklich
+          auch für indirekte Werbung und das gezielte Abwerben
+          unserer Mitglieder. Weitere Einzelheiten stehen rechts
+          im hervorgehobenen Werbeverbot.
+        </p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <span class="rule-number">5</span>
+      <div>
+        <h3>Links und geteilte Inhalte</h3>
+        <p>
+          Verbreite keine schädlichen Links, Betrugsseiten,
+          Phishing-Versuche, Malware oder andere gefährliche Inhalte.
+          Illegale, pornografische oder unangemessene Inhalte
+          sind verboten. Teile Links nur, wenn sie sicher und
+          im jeweiligen Kanal passend sind.
+        </p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <span class="rule-number">6</span>
+      <div>
+        <h3>Gaming und Voice-Chats</h3>
+        <p>
+          Verhalte dich in Spielrunden und Sprachkanälen fair.
+          Cheating, absichtliches Trollen, Teamkillen,
+          Soundboard-Spam, Stimmverzerrer-Missbrauch und
+          dauerhaftes Stören anderer Mitglieder sind untersagt.
+          Respektiere die anderen Spieler.
+        </p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <span class="rule-number">7</span>
+      <div>
+        <h3>Privatsphäre und persönliche Daten</h3>
+        <p>
+          Veröffentliche niemals private Daten anderer Personen
+          ohne deren ausdrückliche Zustimmung. Dazu gehören
+          Adressen, Telefonnummern, private Nachrichten,
+          Zugangsdaten und persönliche Aufnahmen.
+          Das Verbreiten solcher Daten kann zum direkten Ban führen.
+        </p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <span class="rule-number">8</span>
+      <div>
+        <h3>Profile und Identität</h3>
+        <p>
+          Verwende keine beleidigenden, diskriminierenden oder
+          irreführenden Namen, Profilbilder, Statusmeldungen
+          oder Profilbeschreibungen. Gib dich nicht als Teammitglied
+          oder als eine andere Person aus.
+        </p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <span class="rule-number">9</span>
+      <div>
+        <h3>Team-Anweisungen</h3>
+        <p>
+          Den Anweisungen der Serverleitung, Administratoren,
+          Moderatoren und Support-Mitglieder ist Folge zu leisten,
+          sofern sie der Durchsetzung des Regelwerks dienen.
+          Diskussionen über Maßnahmen gehören in ein Ticket
+          und nicht in öffentliche Streitigkeiten.
+        </p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <span class="rule-number">10</span>
+      <div>
+        <h3>Umgehung von Sanktionen</h3>
+        <p>
+          Das Umgehen eines Timeouts, Bans oder anderer
+          Moderationsmaßnahmen mit Zweitaccounts oder
+          anderen Mitteln ist verboten. Auch das bewusste
+          Unterstützen solcher Umgehungen kann bestraft werden.
+        </p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <span class="rule-number">11</span>
+      <div>
+        <h3>Missbrauch von Tickets und Support</h3>
+        <p>
+          Erstelle Tickets nur für tatsächliche Anliegen.
+          Spam-Tickets, falsche Anschuldigungen, absichtliche
+          Falschmeldungen und das Belästigen des Teams
+          über Support-Kanäle sind nicht erlaubt.
+        </p>
+      </div>
+    </article>
+
+    <article class="rule">
+      <span class="rule-number">12</span>
+      <div>
+        <h3>Allgemeine Discord-Regeln</h3>
+        <p>
+          Zusätzlich gelten die Nutzungsbedingungen und
+          Community-Richtlinien von Discord.
+          Illegale Aktivitäten und Inhalte, die gegen diese
+          Vorgaben verstoßen, sind auch bei Vertex 3 untersagt.
+        </p>
+      </div>
+    </article>
+
+    <div class="note">
+      <strong>Hinweis:</strong>
+      Unwissenheit schützt nicht vor Konsequenzen.
+      Jedes Mitglied ist selbst dafür verantwortlich,
+      sich mit dem Regelwerk vertraut zu machen.
+    </div>
+
+  </div>
+</section>
+
+</div>
+
+<!-- RECHTER BEREICH -->
+
+<div>
+
+<section class="panel">
+  <div class="panel-title">
+    <span class="symbol">▱</span>
+    <h2>Unser Strike-System</h2>
+  </div>
+
+  <div class="panel-content">
+
+    <p style="font-size:13px;color:#d0c8d8;margin-top:0">
+      Verstöße gegen unser Regelwerk werden durch
+      Strikes (Verwarnungspunkte) geahndet.
+      Das System soll für nachvollziehbare Konsequenzen sorgen.
+    </p>
+
+    <div class="strike-row">
+      <div class="strike-dots">●</div>
+      <div>
+        <strong>1. Strike – Verwarnung</strong>
+        <p>
+          Das Mitglied erhält eine offizielle Verwarnung.
+          Der Regelverstoß wird erklärt und dokumentiert.
+        </p>
+      </div>
+    </div>
+
+    <div class="strike-row">
+      <div class="strike-dots">●●</div>
+      <div>
+        <strong>2. Strike – Temporärer Ausschluss</strong>
+        <p>
+          Das Mitglied kann zeitweise vom Server
+          ausgeschlossen werden. Als Richtwert gelten
+          1 bis 3 Tage, abhängig vom Verstoß.
+        </p>
+      </div>
+    </div>
+
+    <div class="strike-row">
+      <div class="strike-dots">●●●</div>
+      <div>
+        <strong>3. Strike – Permanenter Ban</strong>
+        <p>
+          Beim dritten Strike kann das Mitglied
+          dauerhaft vom Vertex 3 Discord-Server
+          ausgeschlossen werden.
+        </p>
+      </div>
+    </div>
+
+    <div class="note">
+      Das Team dokumentiert Strikes und berücksichtigt
+      Art, Schwere und Wiederholung eines Verstoßes.
+      Die Serverleitung kann über die konkrete Maßnahme
+      im Einzelfall entscheiden.
+    </div>
+
+  </div>
+</section>
+
+<!-- WERBEVERBOT -->
+
+<section class="panel advertising">
+  <div class="panel-title">
+    <span class="symbol">⊘</span>
+    <h2>WERBUNG – ABSOLUT VERBOTEN!</h2>
+  </div>
+
+  <div class="panel-content">
+
+    <p class="warning-text">
+      Werbung für andere Discord-Server ist auf dem
+      GESAMTEN Vertex 3 Discord-Server strengstens
+      und ohne Ausnahme verboten!
+    </p>
+
+    <p style="font-size:13px;color:#e6dce2">
+      Wir möchten unsere eigene Community aufbauen
+      und schützen. Deshalb ist jede Form von
+      Fremdwerbung untersagt.
+    </p>
+
+    <strong>Das Verbot gilt unter anderem für:</strong>
+
+    <ul>
+      <li>Alle Textkanäle und Sprachkanäle.</li>
+      <li>Threads, Foren und öffentliche Diskussionen.</li>
+      <li>Discord-Einladungslinks und Server-Links.</li>
+      <li>Servernamen, Logos und Einladungs-Codes.</li>
+      <li>Profilbeschreibungen, Status und Nicknames.</li>
+      <li>Bots und automatisierte Werbenachrichten.</li>
+      <li>Indirekte Werbung und gezieltes Abwerben.</li>
+      <li>Unaufgeforderte Direktnachrichten mit Fremdwerbung.</li>
+    </ul>
+
+    <p class="warning-text">
+      Auch das bloße Versuchen, Mitglieder für
+      einen anderen Discord-Server anzuwerben,
+      stellt einen Regelverstoß dar.
+    </p>
+
+    <div class="note" style="border-color:#a83c4c;background:#30151e">
+      <strong>Konsequenzen:</strong>
+      Je nach Schwere kann Fremdwerbung direkt zu
+      einem Strike, einem temporären Ausschluss
+      oder einem permanenten Ban führen.
+      Bei gezieltem oder massivem Abwerben kann
+      das Team sofort einen permanenten Ban aussprechen.
+    </div>
+
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-title">
+    <span class="symbol">✦</span>
+    <h2>Warum gibt es Regeln?</h2>
+  </div>
+
+  <div class="panel-content">
+    <p style="font-size:14px;color:#d4c9df;margin-top:0">
+      Vertex 3 soll ein Ort sein, an dem sich
+      Gaming-Fans austauschen, gemeinsam spielen
+      und neue Leute kennenlernen können.
+    </p>
+
+    <p style="font-size:14px;color:#d4c9df">
+      Unsere Regeln schützen die Community,
+      sorgen für Fairness und helfen dabei,
+      Konflikte zu vermeiden.
+    </p>
+
+    <p style="font-size:14px;color:#d4c9df;margin-bottom:0">
+      Bei Fragen oder Problemen kannst du jederzeit
+      ein Support-Ticket eröffnen.
+    </p>
+  </div>
+</section>
+
+</div>
+</div>
+
+</main>
+
+<footer>
+  <strong>V³ VERTEX 3</strong><br>
+  Gaming · Community · Zusammenhalt
+  <p>
+    <a href="index.html">Startseite</a> ·
+    <a href="team.html">Team</a> ·
+    <a href="tickets.html">Support</a>
+  </p>
+  <small>Vertex 3 – Gemeinsam spielen. Gemeinsam wachsen.</small>
+</footer>
+
+</body>
+</html>
