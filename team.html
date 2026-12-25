@@ -330,67 +330,83 @@
 
 </body>
   
+
 <script>
-const TEAM_API = "http://78.154.103.55:9403/api/team";
+const TEAM_API = "https://vertex3-api.snowishow3.workers.dev/api/team";
+
+const section = document.createElement("section");
+section.className = "section";
+section.id = "discord-live-team";
+
+section.innerHTML = `
+  <h2>Unser Team – Live-Status</h2>
+  <p class="description">Aktueller Status unserer Discord-Teammitglieder</p>
+  <div id="discord-team-list"></div>
+`;
+
+const main = document.querySelector("main");
+const hero = main.querySelector(".hero");
+hero.insertAdjacentElement("afterend", section);
 
 async function loadVertexTeam() {
+  const list = document.getElementById("discord-team-list");
+
   try {
     const response = await fetch(TEAM_API);
     if (!response.ok) throw new Error("API nicht erreichbar");
 
     const members = await response.json();
+    list.replaceChildren();
 
-    const section = document.createElement("section");
-    section.id = "discord-live-team";
-    section.innerHTML = `
-      <h2>Unser Team – Live-Status</h2>
-      <p>Aktueller Discord-Status</p>
-      <div id="discord-team-list"></div>
-    `;
+    if (!members.length) {
+      list.textContent = "Aktuell sind keine Teammitglieder verfügbar.";
+      return;
+    }
 
-    document.querySelector("main").appendChild(section);
-
-    const list = section.querySelector("#discord-team-list");
+    const labels = {
+      online: "🟢 Online",
+      idle: "🌙 Abwesend",
+      dnd: "🔴 Bitte nicht stören",
+      offline: "⚫ Offline"
+    };
 
     members.forEach(member => {
       const card = document.createElement("article");
-      card.style.cssText =
-        "display:flex;align-items:center;gap:14px;padding:14px;margin:12px 0;background:#19191f;border:1px solid #34313c;border-radius:12px";
+      card.className = "member";
+      card.style.marginBottom = "14px";
 
       const avatar = document.createElement("img");
       avatar.src = member.avatar;
       avatar.alt = "";
-      avatar.style.cssText =
-        "width:52px;height:52px;border-radius:50%;object-fit:cover";
+      avatar.className = "avatar";
 
       const info = document.createElement("div");
-      const name = document.createElement("strong");
+
+      const name = document.createElement("h3");
       name.textContent = member.displayName || member.username;
 
-      const role = document.createElement("div");
+      const role = document.createElement("span");
+      role.className = "role";
       role.textContent = member.role;
 
-      const status = document.createElement("div");
-      const labels = {
-        online: "🟢 Online",
-        idle: "🌙 Abwesend",
-        dnd: "🔴 Bitte nicht stören",
-        offline: "⚫ Offline"
-      };
+      const status = document.createElement("p");
+      status.className = "description";
       status.textContent = labels[member.status] || "⚫ Offline";
 
       info.append(name, role, status);
       card.append(avatar, info);
-      list.appendChild(card);
+      list.append(card);
     });
 
   } catch (error) {
-    console.error("Teamdaten konnten nicht geladen werden:", error);
+    list.textContent = "Teamdaten konnten gerade nicht geladen werden.";
+    console.error(error);
   }
 }
 
 loadVertexTeam();
 setInterval(loadVertexTeam, 60000);
 </script>
-
+</body>
 </html>
+
