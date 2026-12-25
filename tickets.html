@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100919">
+<title>Support & Tickets | Vertex 3</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  color:#f1eff5;
+  font-family:Arial,Helvetica,sans-serif;
+  line-height:1.6;
+  background:
+    radial-gradient(ellipse at 15% 30%,#57207855,transparent 40%),
+    linear-gradient(145deg,#0b0812,#10091b 55%,#090710);
+  background-attachment:fixed;
+}
+
+a{color:inherit;text-decoration:none}
+
+/* NAVIGATION */
+
+header{
+  padding:13px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  background:#0d0914;
+  border-bottom:1px solid #78409b;
+  flex-wrap:wrap;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:22px;
+  font-weight:900;
+}
+
+.logo{
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border-radius:12px;
+  background:linear-gradient(135deg,#e0c3ff,#a23ce0 65%,#57158f);
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+nav a{
+  font-size:14px;
+  color:#d7d0df;
+}
+
+nav a:hover,nav .active{color:#ce8aff}
+
+nav .active{
+  border-bottom:2px solid #b85bea;
+  padding-bottom:7px;
+}
+
+.discord{
+  padding:10px 16px;
+  border-radius:9px;
+  background:linear-gradient(110deg,#7730b1,#a64de0);
+  color:white;
+  font-weight:bold;
+}
+
+/* SUPPORT BANNER */
+
+.hero-image{
+  height:260px;
+  background:
+    linear-gradient(90deg,rgba(12,7,19,.35),rgba(12,7,19,.05)),
+    url("https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1800&q=85")
+    center 48%/cover;
+  border-bottom:1px solid #78409b;
+}
+
+main{
+  width:min(1120px,91%);
+  margin:35px auto 70px;
+}
+
+.eyebrow{
+  color:#d18aff;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:3px;
+}
+
+h1{
+  font-size:clamp(35px,5vw,52px);
+  margin:5px 0;
+}
+
+h1 span{color:#bd65ed}
+
+.intro{
+  color:#d4c9df;
+  max-width:760px;
+  margin-top:5px;
+}
+
+/* PANELS */
+
+.panel{
+  background:#191320;
+  border:1px solid #76529b;
+  border-radius:15px;
+  margin:22px 0;
+  overflow:hidden;
+}
+
+.panel-title{
+  padding:15px 19px;
+  background:linear-gradient(110deg,#291638,#191320);
+  border-bottom:1px solid #49335d;
+  font-size:20px;
+  font-weight:bold;
+}
+
+.panel-content{padding:20px}
+
+/* ABLAUF */
+
+.steps{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.step{
+  display:flex;
+  gap:13px;
+  align-items:flex-start;
+}
+
+.number{
+  width:36px;
+  height:36px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#8d32bd,#542078);
+  border-radius:10px;
+  font-weight:bold;
+}
+
+.step strong{display:block}
+
+.step p{
+  color:#c9c1d2;
+  font-size:13px;
+  margin:4px 0;
+}
+
+/* KATEGORIEN */
+
+.categories{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+}
+
+.category{
+  padding:18px;
+  border:1px solid #59416f;
+  border-radius:12px;
+  background:#20182a;
+  transition:.2s;
+}
+
+.category:hover{
+  border-color:#c06cff;
+  background:#291a36;
+  transform:translateY(-2px);
+}
+
+.symbol{
+  font-size:27px;
+  color:#c77af2;
+}
+
+.category h3{margin:5px 0}
+
+.category p{
+  color:#c9c1d2;
+  font-size:13px;
+  margin:0;
+}
+
+/* BUTTON */
+
+.center{
+  text-align:center;
+  padding:12px;
+}
+
+.cta{
+  display:inline-block;
+  padding:15px 30px;
+  font-size:17px;
+  border-radius:12px;
+  background:linear-gradient(110deg,#8c20d1,#a64de0);
+  color:white;
+  font-weight:bold;
+  box-shadow:0 0 20px #9b42d455;
+  transition:.2s;
+}
+
+.cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 28px #a64de077;
+}
+
+/* HINWEIS */
+
+.notice{
+  padding:17px;
+  border:1px solid #76529b;
+  border-radius:12px;
+  background:#21172c;
+  color:#d7cce3;
+  font-size:14px;
+}
+
+footer{
+  text-align:center;
+  padding:27px 5%;
+  border-top:1px solid #49335d;
+  color:#aaa1b3;
+}
+
+footer strong{color:white}
+
+@media(max-width:750px){
+  header{flex-direction:column}
+  nav{justify-content:center;gap:13px}
+  .steps{grid-template-columns:1fr}
+  .categories{grid-template-columns:1fr}
+  .hero-image{height:175px}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<a class="brand" href="index.html">
+  <span class="logo">V3</span>
+  Vertex 3
+</a>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="team.html">Team</a>
+  <a class="active" href="tickets.html">Tickets</a>
+  <a href="rules.html">Regeln</a>
+  <a href="partners.html">Partner</a>
+  <a href="games.html">Games</a>
+  <a href="streamers.html">Streamer</a>
+  <a class="discord" href="https://discord.gg/S5vSpGY2ZW" target="_blank" rel="noopener">Discord ↗</a>
+</nav>
+
+</header>
+
+<div class="hero-image" role="img" aria-label="Gaming-Arbeitsplatz mit Monitor und Headset"></div>
+
+<main>
+
+<div class="eyebrow">SUPPORT – TICKET-SYSTEM</div>
+
+<h1>Support & <span>Tickets</span></h1>
+
+<p class="intro">
+Du hast eine Frage, ein Problem oder ein Anliegen?
+Über unser Ticket-System erhältst du schnell und direkt
+Hilfe von unserem Team. Wir kümmern uns um dein Anliegen
+und versuchen, gemeinsam eine Lösung zu finden.
+</p>
+
+<section class="panel">
+
+<div class="panel-title">
+ⓘ So erhältst du Unterstützung
+</div>
+
+<div class="panel-content">
+
+<div class="steps">
+
+<div class="step">
+<span class="number">1</span>
+<div>
+<strong>Anliegen auswählen</strong>
+<p>Wähle die passende Kategorie für dein Anliegen.</p>
+</div>
+</div>
+
+<div class="step">
+<span class="number">2</span>
+<div>
+<strong>Ticket erstellen</strong>
+<p>Beschreibe dein Problem so genau wie möglich.</p>
+</div>
+</div>
+
+<div class="step">
+<span class="number">3</span>
+<div>
+<strong>Antwort erhalten</strong>
+<p>Unser Support-Team meldet sich schnellstmöglich bei dir.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="panel">
+
+<div class="panel-title">
+Wobei können wir dir helfen?
+</div>
+
+<div class="panel-content">
+
+<div class="categories">
+
+<div class="category">
+<div class="symbol">🎧</div>
+<h3>Allgemeiner Support</h3>
+<p>Fragen, Hilfe oder sonstige Anliegen rund um Vertex 3.</p>
+</div>
+
+<div class="category">
+<div class="symbol">🖥️</div>
+<h3>Technischer Support</h3>
+<p>Probleme mit Discord, Bots, Rollen oder Serverfunktionen.</p>
+</div>
+
+<div class="category">
+<div class="symbol">🛡️</div>
+<h3>Regelverstöße melden</h3>
+<p>Melde Regelverstöße, Belästigung oder unangemessenes Verhalten. Beweise helfen bei der Prüfung.</p>
+</div>
+
+<div class="category">
+<div class="symbol">💬</div>
+<h3>Fragen & Hilfe</h3>
+<p>Du hast eine allgemeine Frage zum Server, zu Rollen oder Abläufen? Wir helfen dir gerne.</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<div class="center">
+<a class="cta"
+href="https://discord.gg/S5vSpGY2ZW"
+target="_blank"
+rel="noopener">
+🎫 Zum Ticket-System auf Discord ↗
+</a>
+</div>
+
+<section class="panel">
+
+<div class="panel-title">
+Wichtiger Hinweis
+</div>
+
+<div class="panel-content">
+
+<div class="notice">
+Bitte formuliere dein Anliegen respektvoll, vollständig
+und so detailliert wie möglich. So kann unser Support-Team
+dir schneller und effizienter weiterhelfen.
+
+Eröffne bitte nicht mehrere Tickets für dasselbe Problem
+und gib unserem Team etwas Zeit, um zu antworten.
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<strong>Vertex 3</strong><br>
+Gaming · Community · Zusammenhalt
+<p>
+<a href="index.html">Startseite</a> ·
+<a href="team.html">Team</a> ·
+<a href="rules.html">Regelwerk</a>
+</p>
+</footer>
+
+</body>
+</html>
