@@ -8,7 +8,9 @@
 <title>Unser Team | Vertex 3</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
@@ -22,7 +24,10 @@ body {
   background-attachment: fixed;
 }
 
-a { color: inherit; text-decoration: none; }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
 /* NAVIGATION */
 
@@ -121,7 +126,9 @@ a { color: inherit; text-decoration: none; }
   opacity: .8;
 }
 
-.v3-team-hero::before { left: 0; }
+.v3-team-hero::before {
+  left: 0;
+}
 
 .v3-team-hero::after {
   right: 0;
@@ -156,7 +163,9 @@ a { color: inherit; text-decoration: none; }
   margin: 0 0 9px;
 }
 
-.v3-hero-text h1 span { color: #bd65ed; }
+.v3-hero-text h1 span {
+  color: #bd65ed;
+}
 
 .v3-hero-text p {
   color: #d4c9df;
@@ -165,21 +174,23 @@ a { color: inherit; text-decoration: none; }
   margin: 0;
 }
 
-/* DAS GROSSE V3-LOGO */
+/* KORRIGIERTES V3 LOGO */
 
 .v3-big-logo {
+  position: relative;
   flex-shrink: 0;
-  width: 145px;
-  height: 145px;
-  display: grid;
-  place-items: center;
-  border: 3px solid #a93ee9;
+  width: 126px;
+  height: 126px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #b448ed;
   border-radius: 50%;
-  color: white;
-  font-size: 66px;
-  font-weight: 1000;
+  color: #fff;
+  font-size: 67px;
+  font-weight: 900;
   font-style: italic;
-  letter-spacing: -7px;
+  letter-spacing: -5px;
   text-shadow: 0 0 20px #c05cff;
   box-shadow:
     0 0 20px #a43be966,
@@ -187,16 +198,28 @@ a { color: inherit; text-decoration: none; }
   background: #180d25aa;
 }
 
-.v3-big-logo span { color: #c04dff; }
+.v3-big-logo .logo-three {
+  position: absolute;
+  top: 17px;
+  right: 23px;
+  color: #c04dff;
+  font-size: 29px;
+  font-weight: 900;
+  font-style: normal;
+  line-height: 1;
+  text-shadow: 0 0 15px #c05cff;
+}
 
-/* CONTENT */
+/* TEAM BEREICHE */
 
 main {
-  width: min(1120px,92%);
+  width: min(1120px,90%);
   margin: 42px auto 70px;
 }
 
-.section { margin: 38px 0; }
+.section {
+  margin: 32px 0;
+}
 
 .section-heading {
   display: grid;
@@ -226,7 +249,9 @@ main {
   columns: 2;
 }
 
-.section-heading li { margin: 2px 0; }
+.section-heading li {
+  margin: 2px 0;
+}
 
 .grid {
   display: grid;
@@ -262,7 +287,9 @@ main {
   flex-shrink: 0;
 }
 
-.member-info { min-width: 0; }
+.member-info {
+  min-width: 0;
+}
 
 .member h3 {
   margin: 0 0 5px;
@@ -315,7 +342,9 @@ main {
   margin: 0;
 }
 
-.tasks li { margin: 3px 0; }
+.tasks li {
+  margin: 3px 0;
+}
 
 .empty {
   color: #9992a2;
@@ -333,6 +362,8 @@ main {
   margin-top: 25px;
 }
 
+/* FOOTER */
+
 footer {
   border-top: 1px solid #393442;
   padding: 26px 5%;
@@ -340,9 +371,11 @@ footer {
   text-align: center;
 }
 
-footer strong { color: #eeeaf4; }
+footer strong {
+  color: #eeeaf4;
+}
 
-/* RESPONSIVE DESIGN */
+/* MOBILE */
 
 @media (max-width: 800px) {
   .v3-header {
@@ -352,15 +385,18 @@ footer strong { color: #eeeaf4; }
 
   .v3-nav {
     gap: 13px;
-    justify-content: center;
   }
-
-  .v3-team-hero { min-height: 175px; }
 
   .v3-big-logo {
     width: 95px;
     height: 95px;
-    font-size: 45px;
+    font-size: 52px;
+  }
+
+  .v3-big-logo .logo-three {
+    top: 12px;
+    right: 17px;
+    font-size: 23px;
   }
 }
 
@@ -370,11 +406,17 @@ footer strong { color: #eeeaf4; }
     gap: 8px;
   }
 
-  .section-heading ul { columns: 1; }
+  .section-heading ul {
+    columns: 1;
+  }
 
-  .grid { grid-template-columns: 1fr; }
+  .grid {
+    grid-template-columns: 1fr;
+  }
 
-  .member { flex-wrap: wrap; }
+  .member {
+    flex-wrap: wrap;
+  }
 
   .tasks {
     width: 100%;
@@ -385,29 +427,35 @@ footer strong { color: #eeeaf4; }
 }
 
 @media (max-width: 520px) {
-  .v3-hero-inner { align-items: flex-start; }
+  .v3-hero-inner {
+    align-items: flex-start;
+  }
 
   .v3-big-logo {
     width: 68px;
     height: 68px;
-    font-size: 34px;
-    letter-spacing: -4px;
+    font-size: 38px;
+    letter-spacing: -3px;
   }
 
-  .v3-hero-text p { font-size: 13px; }
-  main { margin-top: 25px; }
-}
+  .v3-big-logo .logo-three {
+    top: 8px;
+    right: 12px;
+    font-size: 17px;
+  }
 
-@media (max-width: 500px) {
-  .v3-brand { font-size: 23px; }
-  .v3-nav { gap: 12px; }
+  .v3-hero-text p {
+    font-size: 13px;
+  }
+
+  main {
+    margin-top: 25px;
+  }
 }
 </style>
 </head>
 
 <body>
-
-<!-- NAVIGATION MIT V3-LOGO -->
 
 <header class="v3-header">
   <a class="v3-brand" href="index.html">
@@ -417,26 +465,18 @@ footer strong { color: #eeeaf4; }
 
   <nav class="v3-nav">
     <a href="index.html">Home</a>
-    <a href="team.html" class="active">Team</a>
+    <a class="active" href="team.html">Team</a>
     <a href="tickets.html">Tickets</a>
     <a href="rules.html">Regeln</a>
     <a href="partners.html">Partner</a>
     <a href="games.html">Games</a>
     <a href="streamers.html">Streamer</a>
-    <a href="https://discord.gg/S5vSpGY2ZW"
-       class="v3-discord" target="_blank" rel="noopener">
-      Discord ↗
-    </a>
+    <a class="v3-discord" href="https://discord.gg/S5vSpGY2ZW" target="_blank" rel="noopener">Discord ↗</a>
   </nav>
 </header>
 
-<main>
-
-<!-- BANNER MIT GROSSEM V3-LOGO -->
-
 <section class="v3-team-hero">
   <div class="v3-hero-inner">
-
     <div class="v3-hero-text">
       <div class="v3-hero-label">VERTEX 3 – TEAM</div>
       <h1>Unser <span>Team</span></h1>
@@ -446,87 +486,68 @@ footer strong { color: #eeeaf4; }
       </p>
     </div>
 
-    <div class="v3-big-logo">V<span>3</span></div>
-
+    <div class="v3-big-logo" aria-label="Vertex 3 Logo">
+      V<span class="logo-three">3</span>
+    </div>
   </div>
 </section>
 
-<!-- SERVERLEITUNG -->
+<main>
 
-<section class="section">
-  <div class="section-heading">
-    <h2>Serverleitung</h2>
-    <ul>
-      <li>Server organisieren und weiterentwickeln</li>
-      <li>Wichtige Entscheidungen treffen</li>
-      <li>Team koordinieren</li>
-    </ul>
-  </div>
-  <div id="owner-list"></div>
-</section>
+  <section class="section">
+    <div class="section-heading">
+      <h2>Serverleitung</h2>
+      <ul>
+        <li>Server organisieren und weiterentwickeln</li>
+        <li>Wichtige Entscheidungen treffen</li>
+        <li>Team koordinieren</li>
+      </ul>
+    </div>
+    <div id="owner-list"></div>
+  </section>
 
-<!-- ADMINISTRATION -->
+  <section class="section">
+    <div class="section-heading">
+      <h2>Administration</h2>
+      <ul>
+        <li>Servereinstellungen verwalten</li>
+        <li>Team und Abläufe organisieren</li>
+        <li>Technische Probleme lösen</li>
+      </ul>
+    </div>
+    <div class="grid" id="admin-list"></div>
+  </section>
 
-<section class="section">
-  <div class="section-heading">
-    <h2>Administration</h2>
-    <ul>
-      <li>Servereinstellungen verwalten</li>
-      <li>Team und Abläufe organisieren</li>
-      <li>Technische Probleme lösen</li>
-    </ul>
-  </div>
-  <div class="grid" id="admin-list"></div>
-</section>
+  <section class="section">
+    <div class="section-heading">
+      <h2>Moderation</h2>
+      <ul>
+        <li>Regeln durchsetzen</li>
+        <li>Konflikte klären</li>
+        <li>Für ein faires Miteinander sorgen</li>
+      </ul>
+    </div>
+    <div class="grid" id="mod-list"></div>
+  </section>
 
-<!-- MODERATION -->
+  <section class="section">
+    <div class="section-heading">
+      <h2>Support</h2>
+      <ul>
+        <li>Fragen beantworten</li>
+        <li>Bei Problemen helfen</li>
+        <li>Tickets bearbeiten</li>
+      </ul>
+    </div>
+    <div class="grid" id="support-list"></div>
+  </section>
 
-<section class="section">
-  <div class="section-heading">
-    <h2>Moderation</h2>
-    <ul>
-      <li>Regeln durchsetzen</li>
-      <li>Konflikte klären</li>
-      <li>Für ein faires Miteinander sorgen</li>
-    </ul>
-  </div>
-  <div class="grid" id="mod-list"></div>
-</section>
-
-<!-- SUPPORT -->
-
-<section class="section">
-  <div class="section-heading">
-    <h2>Support</h2>
-    <ul>
-      <li>Fragen beantworten</li>
-      <li>Bei Problemen helfen</li>
-      <li>Tickets bearbeiten</li>
-    </ul>
-  </div>
-  <div class="grid" id="support-list"></div>
-</section>
-
-<!-- STREAMER -->
-
-<section class="section">
-  <div class="section-heading">
-    <h2>Streamer</h2>
-    <ul>
-      <li>Community-Streams gestalten</li>
-      <li>Gaming-Runden begleiten</li>
-      <li>Vertex 3 präsentieren</li>
-    </ul>
-  </div>
-  <div class="grid" id="streamer-list"></div>
-</section>
-
-<div id="connection-status">Verbinde mit Discord ...</div>
+  <div id="connection-status">Verbinde mit Discord ...</div>
 
 </main>
 
 <footer>
-  <strong>V VERTEX 3</strong><br>
+  <strong>V³ VERTEX 3</strong><br>
   Gaming · Community · Zusammenhalt
   <p>
     <a href="index.html">Zur Startseite</a> ·
@@ -558,11 +579,6 @@ const taskLists = {
     "Fragen beantworten",
     "Probleme lösen",
     "Tickets bearbeiten"
-  ],
-  streamer: [
-    "Streams gestalten",
-    "Community erreichen",
-    "Events begleiten"
   ]
 };
 
@@ -592,6 +608,7 @@ function createMemberCard(member, tasks, fixedName) {
   avatar.className = "avatar";
   avatar.src = member.avatar;
   avatar.alt = "Discord-Profilbild";
+
   avatar.onerror = () => {
     avatar.style.visibility = "hidden";
   };
@@ -646,7 +663,9 @@ function renderGroup(id, members, tasks) {
   }
 
   members.forEach(member => {
-    container.append(createMemberCard(member, tasks));
+    container.append(
+      createMemberCard(member, tasks)
+    );
   });
 }
 
@@ -680,10 +699,6 @@ async function loadTeam() {
       member.role === "Sup - Support"
     );
 
-    const streamers = members.filter(member =>
-      /stream|twitch/i.test(member.role)
-    );
-
     const ownerContainer =
       document.getElementById("owner-list");
 
@@ -704,7 +719,6 @@ async function loadTeam() {
     renderGroup("admin-list", admins, taskLists.admin);
     renderGroup("mod-list", moderators, taskLists.mod);
     renderGroup("support-list", supporters, taskLists.support);
-    renderGroup("streamer-list", streamers, taskLists.streamer);
 
     connection.textContent =
       "Discord verbunden · Teamdaten aktuell";
