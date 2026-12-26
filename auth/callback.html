@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100919">
   <title>Discord-Anmeldung | VERTEX 3</title>
+
   <style>
     body {
       margin: 0;
@@ -16,6 +17,7 @@
       color: white;
       font-family: Arial, sans-serif;
     }
+
     main {
       width: min(90%, 420px);
       padding: 32px;
@@ -25,7 +27,9 @@
       border: 1px solid #7651d5;
       border-radius: 16px;
     }
+
     h1 { color: #a78bfa; }
+
     a {
       display: inline-block;
       margin-top: 20px;
@@ -37,23 +41,28 @@
     }
   </style>
 </head>
+
 <body>
   <main>
     <h1>VERTEX 3</h1>
     <p id="status">Discord-Anmeldung wird überprüft ...</p>
-    <a href="../index.html">Zur Website</a>
+    <a id="backLink" href="../tickets.html">Zurück zu den Tickets</a>
   </main>
 
   <script>
     const API = "https://vertex3-api.snowishow3.workers.dev";
+    const TICKETS_URL = "../tickets.html";
 
     async function checkLogin() {
       const status = document.getElementById("status");
+      const backLink = document.getElementById("backLink");
       const params = new URLSearchParams(location.search);
 
       if (params.has("error")) {
         status.textContent =
           "Discord-Anmeldung fehlgeschlagen. Bitte versuche es erneut.";
+
+        backLink.textContent = "Zur Ticketseite";
         return;
       }
 
@@ -64,7 +73,9 @@
         if (code) {
           const response = await fetch(API + "/auth/session", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: {
+              "Content-Type": "application/json"
+            },
             body: JSON.stringify({ code })
           });
 
@@ -76,7 +87,12 @@
 
           token = data.token;
           sessionStorage.setItem("v3_session", token);
-          history.replaceState({}, document.title, location.pathname);
+
+          history.replaceState(
+            {},
+            document.title,
+            location.pathname
+          );
         }
 
         if (!token) {
@@ -101,10 +117,22 @@
 
         status.textContent =
           "Erfolgreich angemeldet! Willkommen, " +
-          (data.user.displayName || data.user.username) + "!";
+          (data.user.displayName || data.user.username) +
+          "! Du wirst jetzt zu deinen Tickets weitergeleitet.";
+
+        backLink.textContent = "Jetzt zu den Tickets";
+
+        setTimeout(() => {
+          window.location.replace(TICKETS_URL);
+        }, 1800);
+
       } catch (error) {
+        console.error("Discord-Login:", error);
+
         status.textContent =
           "Anmeldung fehlgeschlagen. Bitte versuche es erneut.";
+
+        backLink.textContent = "Zur Ticketseite";
       }
     }
 
