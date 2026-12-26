@@ -4,31 +4,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100919">
   <title>Discord-Anmeldung | VERTEX 3</title>
   <style>
-    * { box-sizing: border-box; }
-
     body {
       margin: 0;
       min-height: 100vh;
       display: grid;
       place-items: center;
-      background: #101014;
+      background: #100919;
       color: white;
       font-family: Arial, sans-serif;
     }
-
     main {
       width: min(90%, 420px);
       padding: 32px;
+      box-sizing: border-box;
       text-align: center;
       background: #1b1b23;
       border: 1px solid #7651d5;
       border-radius: 16px;
     }
-
     h1 { color: #a78bfa; }
-
     a {
       display: inline-block;
       margin-top: 20px;
@@ -53,7 +50,6 @@
     async function checkLogin() {
       const status = document.getElementById("status");
       const params = new URLSearchParams(location.search);
-      const code = params.get("code");
 
       if (params.has("error")) {
         status.textContent =
@@ -61,54 +57,52 @@
         return;
       }
 
-      if (!code) {
-        status.textContent =
-          "Es wurde kein Anmeldecode gefunden. Bitte melde dich erneut an.";
-        return;
-      }
-
-      // Einmaligen Code aus der sichtbaren URL entfernen
-      history.replaceState({}, document.title, location.pathname);
-
       try {
-        const response = await fetch(API + "/auth/session", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "Accept": "application/json"
-          },
-          body: JSON.stringify({ code })
-        });
+        let token = sessionStorage.getItem("v3_session");
+        const code = params.get("code");
 
-        const data = await response.json();
+        if (code) {
+          const response = await fetch(API + "/auth/session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ code })
+          });
 
-        if (!response.ok || !data.success || !data.token) {
-          throw new Error(data.error || "Anmeldung fehlgeschlagen");
+          const data = await response.json();
+
+          if (!response.ok || !data.success || !data.token) {
+            throw new Error("Sitzung konnte nicht erstellt werden.");
+          }
+
+          token = data.token;
+          sessionStorage.setItem("v3_session", token);
+          history.replaceState({}, document.title, location.pathname);
         }
 
-        sessionStorage.setItem("vertex3_session", data.token);
+        if (!token) {
+          status.textContent =
+            "Keine Anmeldung gefunden. Bitte starte den Discord-Login erneut.";
+          return;
+        }
 
-        // Sitzung direkt überprüfen
-        const check = await fetch(API + "/auth/me", {
-          method: "GET",
+        const response = await fetch(API + "/auth/me", {
           headers: {
-            "Authorization": "Bearer " + data.token,
+            "Authorization": "Bearer " + token,
             "Accept": "application/json"
           }
         });
 
-        if (!check.ok) {
-          throw new Error("Sitzung konnte nicht bestätigt werden");
-        }
+        const data = await response.json();
 
-        const account = await check.json();
+        if (!response.ok || !data.user) {
+          sessionStorage.removeItem("v3_session");
+          throw new Error("Anmeldung konnte nicht bestätigt werden.");
+        }
 
         status.textContent =
           "Erfolgreich angemeldet! Willkommen, " +
-          (account.user.displayName || account.user.username) + "!";
-
+          (data.user.displayName || data.user.username) + "!";
       } catch (error) {
-        console.error("Vertex 3 Login:", error);
         status.textContent =
           "Anmeldung fehlgeschlagen. Bitte versuche es erneut.";
       }
