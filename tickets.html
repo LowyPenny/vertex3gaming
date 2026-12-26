@@ -23,8 +23,6 @@ body{
 
 a{color:inherit;text-decoration:none}
 
-/* NAVIGATION */
-
 header{
   padding:13px 5%;
   display:flex;
@@ -80,10 +78,8 @@ nav .active{
   font-weight:bold;
 }
 
-/* SUPPORT BANNER */
-
 .hero-image{
-  height:260px;
+  height:230px;
   background:
     linear-gradient(90deg,rgba(12,7,19,.35),rgba(12,7,19,.05)),
     url("https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1800&q=85")
@@ -92,7 +88,7 @@ nav .active{
 }
 
 main{
-  width:min(1120px,91%);
+  width:min(950px,91%);
   margin:35px auto 70px;
 }
 
@@ -113,10 +109,7 @@ h1 span{color:#bd65ed}
 .intro{
   color:#d4c9df;
   max-width:760px;
-  margin-top:5px;
 }
-
-/* PANELS */
 
 .panel{
   background:#191320;
@@ -134,42 +127,7 @@ h1 span{color:#bd65ed}
   font-weight:bold;
 }
 
-.panel-content{padding:20px}
-
-/* ABLAUF */
-
-.steps{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-
-.step{
-  display:flex;
-  gap:13px;
-  align-items:flex-start;
-}
-
-.number{
-  width:36px;
-  height:36px;
-  flex-shrink:0;
-  display:grid;
-  place-items:center;
-  background:linear-gradient(135deg,#8d32bd,#542078);
-  border-radius:10px;
-  font-weight:bold;
-}
-
-.step strong{display:block}
-
-.step p{
-  color:#c9c1d2;
-  font-size:13px;
-  margin:4px 0;
-}
-
-/* KATEGORIEN */
+.panel-content{padding:22px}
 
 .categories{
   display:grid;
@@ -178,17 +136,28 @@ h1 span{color:#bd65ed}
 }
 
 .category{
-  padding:18px;
+  display:block;
+  padding:17px;
   border:1px solid #59416f;
   border-radius:12px;
   background:#20182a;
+  cursor:pointer;
   transition:.2s;
 }
 
 .category:hover{
   border-color:#c06cff;
   background:#291a36;
-  transform:translateY(-2px);
+}
+
+.category.selected{
+  border:2px solid #c06cff;
+  background:#321c43;
+}
+
+.category input{
+  accent-color:#b85bea;
+  margin-right:8px;
 }
 
 .symbol{
@@ -204,39 +173,84 @@ h1 span{color:#bd65ed}
   margin:0;
 }
 
-/* BUTTON */
-
-.center{
-  text-align:center;
-  padding:12px;
+label{
+  display:block;
+  margin:16px 0 7px;
+  font-weight:bold;
 }
 
-.cta{
+input[type="text"],textarea{
+  width:100%;
+  padding:13px;
+  border-radius:9px;
+  border:1px solid #59416f;
+  background:#100c17;
+  color:white;
+  font:inherit;
+  outline:none;
+}
+
+input:focus,textarea:focus{
+  border-color:#bd65ed;
+}
+
+textarea{
+  min-height:150px;
+  resize:vertical;
+}
+
+button,.cta{
   display:inline-block;
-  padding:15px 30px;
-  font-size:17px;
-  border-radius:12px;
+  padding:14px 25px;
+  font-size:16px;
+  border:0;
+  border-radius:10px;
   background:linear-gradient(110deg,#8c20d1,#a64de0);
   color:white;
   font-weight:bold;
-  box-shadow:0 0 20px #9b42d455;
+  cursor:pointer;
   transition:.2s;
 }
 
-.cta:hover{
+button:hover,.cta:hover{
   transform:translateY(-2px);
-  box-shadow:0 0 28px #a64de077;
 }
 
-/* HINWEIS */
+button:disabled{
+  opacity:.5;
+  cursor:not-allowed;
+  transform:none;
+}
 
 .notice{
-  padding:17px;
+  padding:16px;
   border:1px solid #76529b;
   border-radius:12px;
   background:#21172c;
   color:#d7cce3;
   font-size:14px;
+  margin-bottom:18px;
+}
+
+.status{
+  display:none;
+  padding:15px;
+  border-radius:10px;
+  margin-top:18px;
+  background:#21172c;
+  border:1px solid #76529b;
+}
+
+.status.success{border-color:#3caa78}
+.status.error{border-color:#d45b6b}
+
+.center{text-align:center}
+
+.login-link{
+  display:inline-block;
+  margin-top:12px;
+  color:#d18aff;
+  text-decoration:underline;
 }
 
 footer{
@@ -251,18 +265,15 @@ footer strong{color:white}
 @media(max-width:750px){
   header{flex-direction:column}
   nav{justify-content:center;gap:13px}
-  .steps{grid-template-columns:1fr}
   .categories{grid-template-columns:1fr}
-  .hero-image{height:175px}
+  .hero-image{height:170px}
 }
-
 </style>
 </head>
 
 <body>
 
 <header>
-
 <a class="brand" href="index.html">
   <span class="logo">V3</span>
   Vertex 3
@@ -278,126 +289,123 @@ footer strong{color:white}
   <a href="streamers.html">Streamer</a>
   <a class="discord" href="https://discord.gg/S5vSpGY2ZW" target="_blank" rel="noopener">Discord ↗</a>
 </nav>
-
 </header>
 
-<div class="hero-image" role="img" aria-label="Gaming-Arbeitsplatz mit Monitor und Headset"></div>
+<div class="hero-image"></div>
 
 <main>
 
-<div class="eyebrow">SUPPORT – TICKET-SYSTEM</div>
-
+<div class="eyebrow">VERTEX 3 · SUPPORT</div>
 <h1>Support & <span>Tickets</span></h1>
 
 <p class="intro">
-Du hast eine Frage, ein Problem oder ein Anliegen?
-Über unser Ticket-System erhältst du schnell und direkt
-Hilfe von unserem Team. Wir kümmern uns um dein Anliegen
-und versuchen, gemeinsam eine Lösung zu finden.
+Du hast eine Frage, ein Problem oder möchtest etwas melden?
+Erstelle hier direkt ein Ticket. Unser Team kümmert sich
+anschließend auf unserem Discord-Server um dein Anliegen.
 </p>
 
 <section class="panel">
-
-<div class="panel-title">
-ⓘ So erhältst du Unterstützung
-</div>
+<div class="panel-title">🎫 Neues Ticket erstellen</div>
 
 <div class="panel-content">
 
-<div class="steps">
-
-<div class="step">
-<span class="number">1</span>
-<div>
-<strong>Anliegen auswählen</strong>
-<p>Wähle die passende Kategorie für dein Anliegen.</p>
-</div>
-</div>
-
-<div class="step">
-<span class="number">2</span>
-<div>
-<strong>Ticket erstellen</strong>
-<p>Beschreibe dein Problem so genau wie möglich.</p>
-</div>
+<div class="notice" id="loginNotice">
+  Du musst mit deinem Discord-Konto angemeldet sein,
+  damit wir dein Ticket deinem Benutzerkonto zuordnen können.
+  <div class="center">
+    <a class="cta" href="https://vertex3-api.snowishow3.workers.dev/auth/login">
+      Mit Discord anmelden
+    </a>
+  </div>
 </div>
 
-<div class="step">
-<span class="number">3</span>
-<div>
-<strong>Antwort erhalten</strong>
-<p>Unser Support-Team meldet sich schnellstmöglich bei dir.</p>
-</div>
-</div>
+<form id="ticketForm">
 
-</div>
-</div>
-</section>
-
-<section class="panel">
-
-<div class="panel-title">
-Wobei können wir dir helfen?
-</div>
-
-<div class="panel-content">
+<strong>Wähle eine Kategorie:</strong>
 
 <div class="categories">
 
-<div class="category">
-<div class="symbol">🎧</div>
-<h3>Allgemeiner Support</h3>
-<p>Fragen, Hilfe oder sonstige Anliegen rund um Vertex 3.</p>
+<label class="category selected">
+  <input type="radio" name="type" value="support" checked>
+  <div class="symbol">🎧</div>
+  <h3>Allgemeiner Support</h3>
+  <p>Fragen und Hilfe rund um Vertex 3.</p>
+</label>
+
+<label class="category">
+  <input type="radio" name="type" value="technical">
+  <div class="symbol">🖥️</div>
+  <h3>Technischer Support</h3>
+  <p>Probleme mit Discord, Bots, Rollen oder Funktionen.</p>
+</label>
+
+<label class="category">
+  <input type="radio" name="type" value="report">
+  <div class="symbol">🛡️</div>
+  <h3>Regelverstöße melden</h3>
+  <p>Melde unangemessenes Verhalten oder Verstöße.</p>
+</label>
+
+<label class="category">
+  <input type="radio" name="type" value="question">
+  <div class="symbol">💬</div>
+  <h3>Fragen & Hilfe</h3>
+  <p>Allgemeine Fragen zum Server und zur Community.</p>
+</label>
+
 </div>
 
-<div class="category">
-<div class="symbol">🖥️</div>
-<h3>Technischer Support</h3>
-<p>Probleme mit Discord, Bots, Rollen oder Serverfunktionen.</p>
+<label for="subject">Betreff</label>
+<input
+  type="text"
+  id="subject"
+  minlength="3"
+  maxlength="100"
+  placeholder="Worum geht es?"
+  required
+>
+
+<label for="details">Beschreibe dein Anliegen</label>
+<textarea
+  id="details"
+  minlength="10"
+  maxlength="2000"
+  placeholder="Beschreibe möglichst genau, wobei du Hilfe benötigst..."
+  required
+></textarea>
+
+<div class="notice">
+  Bitte sende keine Passwörter, Bot-Tokens oder andere
+  vertrauliche Zugangsdaten über dieses Formular.
 </div>
 
-<div class="category">
-<div class="symbol">🛡️</div>
-<h3>Regelverstöße melden</h3>
-<p>Melde Regelverstöße, Belästigung oder unangemessenes Verhalten. Beweise helfen bei der Prüfung.</p>
+<div class="center">
+  <button type="submit" id="submitButton">
+    🎫 Ticket erstellen
+  </button>
 </div>
 
-<div class="category">
-<div class="symbol">💬</div>
-<h3>Fragen & Hilfe</h3>
-<p>Du hast eine allgemeine Frage zum Server, zu Rollen oder Abläufen? Wir helfen dir gerne.</p>
-</div>
+<div class="status" id="statusMessage"></div>
 
-</div>
+</form>
 </div>
 </section>
 
-<div class="center">
-<a class="cta"
-href="https://discord.gg/S5vSpGY2ZW"
-target="_blank"
-rel="noopener">
-🎫 Zum Ticket-System auf Discord ↗
-</a>
-</div>
-
 <section class="panel">
-
-<div class="panel-title">
-Wichtiger Hinweis
-</div>
-
+<div class="panel-title">ℹ️ Was passiert danach?</div>
 <div class="panel-content">
-
-<div class="notice">
-Bitte formuliere dein Anliegen respektvoll, vollständig
-und so detailliert wie möglich. So kann unser Support-Team
-dir schneller und effizienter weiterhelfen.
-
-Eröffne bitte nicht mehrere Tickets für dasselbe Problem
-und gib unserem Team etwas Zeit, um zu antworten.
-</div>
-
+<p>
+1. Deine Anfrage wird sicher an unser Ticket-System übermittelt.
+</p>
+<p>
+2. Unser Discord-Bot verarbeitet deine Anfrage.
+</p>
+<p>
+3. Ein privater Ticketkanal wird auf dem Vertex³-Discord-Server erstellt.
+</p>
+<p>
+4. Du kannst dort direkt mit unserem Team schreiben.
+</p>
 </div>
 </section>
 
@@ -412,6 +420,138 @@ Gaming · Community · Zusammenhalt
 <a href="rules.html">Regelwerk</a>
 </p>
 </footer>
+
+<script>
+const API_URL = "https://vertex3-api.snowishow3.workers.dev";
+
+const form = document.getElementById("ticketForm");
+const statusMessage = document.getElementById("statusMessage");
+const submitButton = document.getElementById("submitButton");
+const loginNotice = document.getElementById("loginNotice");
+
+function showStatus(message, type) {
+  statusMessage.style.display = "block";
+  statusMessage.className = "status " + type;
+  statusMessage.textContent = message;
+}
+
+function getSession() {
+  return sessionStorage.getItem("v3_session");
+}
+
+function updateLoginState() {
+  const loggedIn = Boolean(getSession());
+
+  loginNotice.style.display = loggedIn ? "none" : "block";
+  submitButton.disabled = !loggedIn;
+
+  if (!loggedIn) {
+    submitButton.textContent = "Bitte zuerst mit Discord anmelden";
+  } else {
+    submitButton.textContent = "🎫 Ticket erstellen";
+  }
+}
+
+document.querySelectorAll('input[name="type"]').forEach(input => {
+  input.addEventListener("change", () => {
+    document.querySelectorAll(".category").forEach(card => {
+      card.classList.remove("selected");
+    });
+
+    input.closest(".category").classList.add("selected");
+  });
+});
+
+form.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const token = getSession();
+
+  if (!token) {
+    showStatus(
+      "Bitte melde dich zuerst über Discord an.",
+      "error"
+    );
+    updateLoginState();
+    return;
+  }
+
+  const type = form.querySelector(
+    'input[name="type"]:checked'
+  ).value;
+
+  const subject = document.getElementById("subject").value.trim();
+  const details = document.getElementById("details").value.trim();
+
+  if (subject.length < 3 || details.length < 10) {
+    showStatus(
+      "Bitte gib einen Betreff und eine ausführliche Beschreibung ein.",
+      "error"
+    );
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = "Ticket wird übermittelt...";
+
+  try {
+    const response = await fetch(`${API_URL}/api/tickets`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`
+      },
+      body: JSON.stringify({
+        type,
+        subject,
+        details
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      if (response.status === 401 || response.status === 403) {
+        sessionStorage.removeItem("v3_session");
+        updateLoginState();
+
+        throw new Error(
+          "Deine Anmeldung ist nicht mehr gültig. Bitte melde dich erneut mit Discord an."
+        );
+      }
+
+      throw new Error(
+        result.error || "Das Ticket konnte nicht erstellt werden."
+      );
+    }
+
+    showStatus(
+      "✅ Deine Anfrage wurde übermittelt! Unser Bot verarbeitet sie und erstellt deinen privaten Ticketkanal auf Discord. Bitte warte einen Moment.",
+      "success"
+    );
+
+    form.reset();
+
+    document.querySelectorAll(".category").forEach(card => {
+      card.classList.remove("selected");
+    });
+
+    document.querySelector(
+      'input[name="type"][value="support"]'
+    ).closest(".category").classList.add("selected");
+
+  } catch (error) {
+    showStatus(
+      error.message || "Verbindungsfehler. Bitte versuche es erneut.",
+      "error"
+    );
+  } finally {
+    updateLoginState();
+  }
+});
+
+updateLoginState();
+</script>
 
 </body>
 </html>
