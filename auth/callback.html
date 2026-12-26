@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -51,29 +50,59 @@
       const params = new URLSearchParams(location.search);
 
       if (params.has("error")) {
-        status.textContent = "Die Discord-Anmeldung wurde abgebrochen oder ist fehlgeschlagen.";
+        status.textContent =
+          "Discord-Anmeldung fehlgeschlagen. Bitte versuche es erneut.";
+        return;
+      }
+
+      const code = params.get("code");
+
+      if (!code) {
+        status.textContent =
+          "Es wurde kein Anmeldecode gefunden. Bitte melde dich erneut an.";
         return;
       }
 
       try {
-        const response = await fetch(API + "/auth/me", {
-          method: "GET",
-          credentials: "include",
-          headers: { "Accept": "application/json" }
+        const sessionResponse = await fetch(API + "/auth/session", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({ code })
         });
 
-        if (!response.ok) throw new Error("Nicht angemeldet");
+        const session = await sessionResponse.json();
 
-        const data = await response.json();
-
-        if (data.user) {
-          status.textContent = "Erfolgreich angemeldet! Willkommen, " +
-            (data.user.global_name || data.user.username) + "!";
-        } else {
-          status.textContent = "Anmeldung konnte nicht bestätigt werden. Bitte versuche es erneut.";
+        if (!sessionResponse.ok || !session.token) {
+          throw new Error("Sitzung konnte nicht erstellt werden.");
         }
-      } catch {
-        status.textContent = "Anmeldung konnte nicht überprüft werden. Bitte versuche es erneut.";
+
+        sessionStorage.setItem("vertex3_token", session.token);
+
+        const userResponse = await fetch(API + "/auth/me", {
+          headers: {
+            "Authorization": "Bearer " + session.token,
+            "Accept": "application/json"
+          }
+        });
+
+        const data = await userResponse.json();
+
+        if (!userResponse.ok || !data.user) {
+          throw new Error("Benutzer konnte nicht geladen werden.");
+        }
+
+        status.textContent =
+          "Erfolgreich angemeldet! Willkommen, " +
+          (data.user.displayName || data.user.username) + "!";
+
+        history.replaceState({}, document.title, location.pathname);
+
+      } catch (error) {
+        status.textContent =
+          "Anmeldung fehlgeschlagen. Bitte versuche es erneut.";
       }
     }
 
