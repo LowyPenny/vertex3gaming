@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Discord-Anmeldung | VERTEX 3</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #101014;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    main {
+      width: min(90%, 420px);
+      padding: 32px;
+      box-sizing: border-box;
+      text-align: center;
+      background: #1b1b23;
+      border: 1px solid #7651d5;
+      border-radius: 16px;
+    }
+    h1 { color: #a78bfa; }
+    a {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 20px;
+      color: white;
+      background: #7651d5;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>VERTEX 3</h1>
+    <p id="status">Discord-Anmeldung wird überprüft ...</p>
+    <a href="../index.html">Zur Website</a>
+  </main>
+
+  <script>
+    const API = "https://vertex3-api.snowishow3.workers.dev";
+
+    async function checkLogin() {
+      const status = document.getElementById("status");
+      const params = new URLSearchParams(location.search);
+
+      if (params.has("error")) {
+        status.textContent = "Die Discord-Anmeldung wurde abgebrochen oder ist fehlgeschlagen.";
+        return;
+      }
+
+      try {
+        const response = await fetch(API + "/auth/me", {
+          method: "GET",
+          credentials: "include",
+          headers: { "Accept": "application/json" }
+        });
+
+        if (!response.ok) throw new Error("Nicht angemeldet");
+
+        const data = await response.json();
+
+        if (data.user) {
+          status.textContent = "Erfolgreich angemeldet! Willkommen, " +
+            (data.user.global_name || data.user.username) + "!";
+        } else {
+          status.textContent = "Anmeldung konnte nicht bestätigt werden. Bitte versuche es erneut.";
+        }
+      } catch {
+        status.textContent = "Anmeldung konnte nicht überprüft werden. Bitte versuche es erneut.";
+      }
+    }
+
+    checkLogin();
+  </script>
+</body>
+</html>
