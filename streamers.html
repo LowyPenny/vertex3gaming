@@ -2,673 +2,887 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0b0910">
-  <title>Streamer | Vertex 3</title>
-
-  <style>
-    :root {
-      --bg: #0b0910;
-      --panel: #15121c;
-      --panel2: #21192b;
-      --purple: #a64de0;
-      --light: #c17bea;
-      --text: #f7f3fa;
-      --muted: #aaa2b5;
-      --border: rgba(190,130,230,.2);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    header {
-      background: #100d16;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    .nav {
-      min-height: 75px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 23px;
-      font-weight: 900;
-      white-space: nowrap;
-    }
-
-    .logo span { color: var(--purple); }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: #d3ccdb;
-      font-size: 14px;
-    }
-
-    nav a:hover,
-    nav a.active {
-      color: var(--light);
-    }
-
-    .discord-link {
-      padding: 9px 16px;
-      background: #7132a4;
-      color: white;
-      border-radius: 9px;
-      font-weight: 700;
-    }
-
-    /* HERO */
-
-    .hero {
-      min-height: 280px;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(90deg, #0b0910ed, #0b091088),
-        url("https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1800&q=85")
-        center / cover no-repeat;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .hero-content {
-      padding: 55px 0;
-      max-width: 700px;
-    }
-
-    .eyebrow {
-      color: var(--light);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 3px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: clamp(38px, 6vw, 58px);
-      line-height: 1.1;
-      margin-bottom: 14px;
-    }
-
-    h1 span { color: var(--purple); }
-
-    .hero p {
-      color: #d0c8d8;
-      max-width: 620px;
-    }
-
-    /* SECTIONS */
-
-    .section {
-      padding: 40px 0 15px;
-    }
-
-    .heading {
-      font-size: 23px;
-      margin-bottom: 19px;
-      border-left: 4px solid var(--purple);
-      padding-left: 13px;
-    }
-
-    /* STREAMER PROFILE */
-
-    .profile {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 25px;
-      padding: 25px;
-      background:
-        radial-gradient(ellipse at 10% 100%, #7831a544, transparent 55%),
-        var(--panel);
-      border: 1px solid #70418b;
-      border-radius: 17px;
-      overflow: hidden;
-    }
-
-    .avatar {
-      width: 130px;
-      height: 130px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      border-radius: 19px;
-      background: linear-gradient(140deg, #46205e, #17111e);
-      border: 1px solid #8753a8;
-      color: white;
-      font-size: 42px;
-      font-weight: 900;
-      box-shadow: 0 0 25px #a64de033;
-    }
-
-    .profile-info { flex: 1; }
-
-    .profile-info h3 {
-      font-size: 25px;
-      margin-bottom: 4px;
-    }
-
-    .verified {
-      color: var(--light);
-      font-size: 15px;
-    }
-
-    .twitch-link {
-      color: var(--light);
-      font-size: 14px;
-      font-weight: 700;
-      display: inline-block;
-      margin: 5px 0 10px;
-    }
-
-    .profile-info p {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 13px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tag {
-      padding: 4px 11px;
-      border: 1px solid #8452a0;
-      border-radius: 30px;
-      color: var(--light);
-      font-size: 12px;
-    }
-
-    .profile-action {
-      align-self: center;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 12px 19px;
-      background: linear-gradient(110deg, #8235bb, #ae55dd);
-      color: white;
-      border: none;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform .2s, filter .2s;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-      filter: brightness(1.13);
-    }
-
-    /* REQUIREMENTS */
-
-    .requirements {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 13px;
-    }
-
-    .requirement {
-      display: flex;
-      gap: 14px;
-      padding: 19px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-    }
-
-    .req-icon {
-      width: 43px;
-      height: 43px;
-      flex-shrink: 0;
-      display: grid;
-      place-items: center;
-      background: #7635a133;
-      color: var(--light);
-      border-radius: 11px;
-      font-size: 21px;
-    }
-
-    .requirement h3 {
-      font-size: 15px;
-      margin-bottom: 4px;
-    }
-
-    .requirement p {
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .requirement strong { color: var(--light); }
-
-    /* APPLICATION */
-
-    .application {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px;
-    }
-
-    .application-intro {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 22px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 17px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .field.full { grid-column: 1 / -1; }
-
-    label {
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    label span { color: #ef7777; }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      color: var(--text);
-      background: var(--panel2);
-      border: 1px solid #554b60;
-      border-radius: 9px;
-      font: inherit;
-      font-size: 14px;
-      outline: none;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--purple);
-      box-shadow: 0 0 0 2px #a64de022;
-    }
-
-    input::placeholder, textarea::placeholder {
-      color: #938b9e;
-    }
-
-    select option { background: #21192b; }
-
-    textarea {
-      min-height: 120px;
-      resize: vertical;
-    }
-
-    .notice {
-      margin-top: 20px;
-      padding: 13px 15px;
-      border-left: 3px solid var(--purple);
-      border-radius: 5px;
-      background: #24172d;
-      color: #d2c7dc;
-      font-size: 13px;
-    }
-
-    .form-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 15px;
-      margin-top: 20px;
-    }
-
-    #formStatus {
-      color: var(--light);
-      font-size: 13px;
-    }
-
-    footer {
-      margin-top: 65px;
-      padding: 27px 0;
-      text-align: center;
-      background: #100d16;
-      border-top: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    @media(max-width: 800px) {
-      .nav {
-        flex-direction: column;
-        padding: 15px 0;
-      }
-
-      nav { justify-content: center; gap: 13px; }
-
-      .profile {
-        align-items: flex-start;
-        flex-wrap: wrap;
-      }
-
-      .profile-action { width: 100%; }
-      .profile-action .button { width: 100%; text-align: center; }
-    }
-
-    @media(max-width: 600px) {
-      .requirements,
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .field.full { grid-column: auto; }
-
-      .avatar {
-        width: 95px;
-        height: 95px;
-        font-size: 32px;
-      }
-
-      .application { padding: 18px; }
-
-      .form-bottom {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .form-bottom .button { width: 100%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111116">
+<title>Streamer | Vertex 3</title>
+
+<style>
+:root {
+  --bg: #0b0812;
+  --panel: #1b1a22;
+  --panel-light: #261832;
+  --purple: #a64de0;
+  --light: #d18aff;
+  --text: #f1eff5;
+  --muted: #bcb4c7;
+  --border: rgba(177,82,235,.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  background:
+    radial-gradient(ellipse at 12% 35%, rgba(116,35,177,.22), transparent 38%),
+    radial-gradient(ellipse at 90% 15%, rgba(91,28,148,.20), transparent 35%),
+    linear-gradient(145deg,#0b0812,#10091b 55%,#090710);
+  background-attachment: fixed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* NAVIGATION – EINHEITLICH MIT DEN ANDEREN SEITEN */
+
+.v3-header {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  min-height: 72px;
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: rgba(13,9,20,.96);
+  border-bottom: 1px solid var(--border);
+}
+
+.v3-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  font-size: 22px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.v3-brand-mark {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#e0c3ff,#a23ce0 65%,#57158f);
+  color: white;
+  font-size: 21px;
+  font-weight: 900;
+  box-shadow: 0 0 22px #a64de055;
+}
+
+.v3-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 23px;
+  flex-wrap: wrap;
+}
+
+.v3-nav a {
+  color: #d7d0df;
+  font-size: 14px;
+  transition: color .2s;
+}
+
+.v3-nav a:hover,
+.v3-nav a.active {
+  color: #ce8aff;
+}
+
+.v3-nav a.active {
+  border-bottom: 2px solid #b85bea;
+  padding-bottom: 7px;
+}
+
+.v3-discord {
+  padding: 10px 17px;
+  border-radius: 9px;
+  background: linear-gradient(110deg,#7730b1,#a64de0);
+  color: white !important;
+  font-weight: 700;
+}
+
+/* EINHEITLICHES VIOLETTES BANNER */
+
+.v3-hero {
+  position: relative;
+  min-height: 185px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(ellipse at 76% 65%,#9d38e04d,transparent 30%),
+    radial-gradient(ellipse at 45% 100%,#7624ad55,transparent 55%),
+    linear-gradient(110deg,#100919,#21102e 55%,#100919);
+  border-bottom: 1px solid #8e42bd66;
+}
+
+.v3-hero::before,
+.v3-hero::after {
+  content: "";
+  position: absolute;
+  bottom: -65px;
+  width: 58%;
+  height: 170px;
+  background: linear-gradient(145deg,#311344,#120b1d);
+  clip-path: polygon(0 100%,0 75%,18% 45%,29% 62%,48% 12%,64% 57%,78% 35%,100% 80%,100% 100%);
+  opacity: .8;
+}
+
+.v3-hero::before {
+  left: 0;
+}
+
+.v3-hero::after {
+  right: 0;
+  transform: scaleX(-1);
+  opacity: .65;
+}
+
+.v3-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: min(1120px,90%);
+  margin: auto;
+  padding: 30px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.v3-hero-label {
+  color: var(--light);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 5px;
+}
+
+.v3-hero-text h1 {
+  margin: 0 0 9px;
+  color: white;
+  font-size: clamp(36px,5vw,52px);
+  line-height: 1.1;
+}
+
+.v3-hero-text h1 span {
+  color: #bd65ed;
+}
+
+.v3-hero-text p {
+  max-width: 580px;
+  margin: 0;
+  color: #d4c9df;
+  font-size: 15px;
+}
+
+/* GROSSES V3-LOGO */
+
+.v3-big-logo {
+  width: 125px;
+  height: 125px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 3px solid #b448ed;
+  border-radius: 50%;
+  color: white;
+  font-size: 48px;
+  font-weight: 900;
+  font-style: italic;
+  text-shadow: 0 0 20px #c05cff;
+  box-shadow:
+    0 0 25px #a43be966,
+    inset 0 0 25px #a43be933;
+}
+
+/* INHALT */
+
+.container {
+  width: min(1120px,90%);
+  margin: auto;
+}
+
+main {
+  padding-bottom: 35px;
+}
+
+.section {
+  padding: 38px 0 10px;
+}
+
+.heading {
+  font-size: 23px;
+  line-height: 1.3;
+  margin: 0 0 19px;
+  padding-left: 13px;
+  border-left: 4px solid var(--purple);
+}
+
+/* STREAMER-PROFIL */
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse at 10% 100%,#7831a544,transparent 55%),
+    var(--panel);
+  border: 1px solid #70418b;
+  border-radius: 15px;
+  box-shadow: 0 5px 22px rgba(0,0,0,.18);
+  transition: border-color .2s,box-shadow .2s;
+}
+
+.profile:hover {
+  border-color: #a64de0;
+  box-shadow: 0 5px 25px rgba(143,57,193,.13);
+}
+
+.avatar {
+  width: 130px;
+  height: 130px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(140deg,#46205e,#17111e);
+  border: 1px solid #8753a8;
+  color: white;
+  font-size: 42px;
+  font-weight: 900;
+  box-shadow: 0 0 25px #a64de033;
+}
+
+.profile-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-info h3 {
+  font-size: 25px;
+  margin: 0 0 4px;
+}
+
+.verified {
+  color: var(--light);
+  font-size: 15px;
+}
+
+.twitch-link {
+  display: inline-block;
+  margin: 5px 0 10px;
+  color: var(--light);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.profile-info p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 13px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 4px 11px;
+  border: 1px solid #8452a0;
+  border-radius: 30px;
+  color: var(--light);
+  font-size: 12px;
+}
+
+.profile-action {
+  flex-shrink: 0;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 19px;
+  background: linear-gradient(110deg,#8235bb,#ae55dd);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform .2s,filter .2s;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.13);
+}
+
+/* VORAUSSETZUNGEN UND REGELN */
+
+.requirements {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 13px;
+}
+
+.requirement {
+  display: flex;
+  gap: 14px;
+  padding: 19px;
+  background: var(--panel);
+  border: 1px solid rgba(190,130,230,.2);
+  border-radius: 13px;
+  transition: border-color .2s,transform .2s;
+}
+
+.requirement:hover {
+  border-color: #8753a8;
+  transform: translateY(-2px);
+}
+
+.req-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #7635a133;
+  color: var(--light);
+  border-radius: 11px;
+  font-size: 21px;
+}
+
+.requirement h3 {
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+
+.requirement p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.requirement strong {
+  color: var(--light);
+}
+
+/* BEWERBUNGSFORMULAR */
+
+.application {
+  background: var(--panel);
+  border: 1px solid rgba(190,130,230,.2);
+  border-radius: 15px;
+  padding: 26px;
+}
+
+.application-intro {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 22px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+label span {
+  color: #ef7777;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--text);
+  background: var(--panel-light);
+  border: 1px solid #554b60;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 2px #a64de022;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #938b9e;
+}
+
+select option {
+  background: #21192b;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.notice {
+  margin-top: 20px;
+  padding: 13px 15px;
+  border-left: 3px solid var(--purple);
+  border-radius: 5px;
+  background: #24172d;
+  color: #d2c7dc;
+  font-size: 13px;
+}
+
+.form-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+#formStatus {
+  color: var(--light);
+  font-size: 13px;
+}
+
+/* FOOTER */
+
+footer {
+  margin-top: 35px;
+  padding: 27px 0;
+  text-align: center;
+  background: rgba(13,9,20,.96);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* SMARTPHONE */
+
+@media(max-width: 850px) {
+  .v3-header {
+    flex-direction: column;
+    padding: 15px 4%;
+  }
+
+  .v3-nav {
+    gap: 13px;
+  }
+
+  .profile {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .profile-action {
+    width: 100%;
+  }
+
+  .profile-action .button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+@media(max-width: 600px) {
+  .v3-big-logo {
+    width: 65px;
+    height: 65px;
+    font-size: 28px;
+  }
+
+  .v3-hero-inner {
+    align-items: flex-start;
+  }
+
+  .v3-hero-text p {
+    font-size: 13px;
+  }
+
+  .requirements,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .field.full {
+    grid-column: auto;
+  }
+
+  .avatar {
+    width: 95px;
+    height: 95px;
+    font-size: 32px;
+  }
+
+  .application {
+    padding: 18px;
+  }
+
+  .form-bottom {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .form-bottom .button {
+    width: 100%;
+  }
+
+  .profile {
+    gap: 15px;
+    padding: 18px;
+  }
+
+  .profile-info h3 {
+    font-size: 21px;
+  }
+
+  .section {
+    padding-top: 28px;
+  }
+}
+</style>
 </head>
 
 <body>
 
-<header>
-  <div class="container nav">
+<!-- NAVIGATION -->
 
-    <a class="logo" href="index.html">
-      <span>V3</span> VERTEX 3
+<header class="v3-header">
+
+  <a class="v3-brand" href="index.html">
+    <span class="v3-brand-mark">V3</span>
+    Vertex 3
+  </a>
+
+  <nav class="v3-nav">
+    <a href="index.html">Home</a>
+    <a href="team.html">Team</a>
+    <a href="tickets.html">Tickets</a>
+    <a href="rules.html">Regeln</a>
+    <a href="partners.html">Partner</a>
+    <a href="games.html">Games</a>
+    <a href="streamers.html" class="active">Streamer</a>
+    <a class="v3-discord"
+       href="https://discord.gg/S5vSpGY2ZW"
+       target="_blank" rel="noopener">
+      Discord ↗
     </a>
+  </nav>
 
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="team.html">Team</a>
-      <a href="tickets.html">Tickets</a>
-      <a href="rules.html">Regeln</a>
-      <a href="partners.html">Partner</a>
-      <a href="games.html">Games</a>
-      <a href="streamers.html" class="active">Streamer</a>
-      <a href="https://discord.gg/S5vSpGY2ZW"
-         class="discord-link" target="_blank" rel="noopener">
-        Discord ↗
-      </a>
-    </nav>
-
-  </div>
 </header>
 
-<main>
+<!-- HERO -->
 
-  <!-- HERO -->
+<section class="v3-hero">
 
-  <section class="hero">
-    <div class="container hero-content">
-      <div class="eyebrow">VERTEX 3 · STREAMER PROGRAMM</div>
+  <div class="v3-hero-inner">
+
+    <div class="v3-hero-text">
+      <div class="v3-hero-label">VERTEX 3 · STREAMER PROGRAMM</div>
+
       <h1>Unsere <span>Streamer</span></h1>
+
       <p>
         Hier findest du unsere Streamer, ihre Kanäle und alle
         Informationen zur Streamer-Rolle bei Vertex 3.
         Zeig deine Gaming-Momente und werde Teil unserer Community.
       </p>
     </div>
-  </section>
 
-  <div class="container">
-
-    <!-- STREAMER PROFILE -->
-
-    <section class="section">
-      <h2 class="heading">Unsere Streamer</h2>
-
-      <article class="profile">
-
-        <div class="avatar">V3</div>
-
-        <div class="profile-info">
-          <h3>LowyPenny <span class="verified">✦</span></h3>
-
-          <a class="twitch-link"
-             href="https://www.twitch.tv/lowypenny"
-             target="_blank" rel="noopener">
-            ▣ twitch.tv/lowypenny ↗
-          </a>
-
-          <p>
-            Streamer bei Vertex 3 – Gaming, Community
-            und gemeinsame Runden!
-          </p>
-
-          <div class="tags">
-            <span class="tag">Overwatch</span>
-            <span class="tag">Dead by Daylight</span>
-            <span class="tag">Community</span>
-          </div>
-        </div>
-
-        <div class="profile-action">
-          <a class="button"
-             href="https://www.twitch.tv/lowypenny"
-             target="_blank" rel="noopener">
-            Zum Twitch-Kanal ↗
-          </a>
-        </div>
-
-      </article>
-    </section>
-
-    <!-- REQUIREMENTS -->
-
-    <section class="section">
-      <h2 class="heading">Voraussetzungen & Regeln</h2>
-
-      <div class="requirements">
-
-        <article class="requirement">
-          <div class="req-icon">♙</div>
-          <div>
-            <h3>Maximale Followerzahl: 250</h3>
-            <p>
-              Zum Zeitpunkt deiner Bewerbung darfst du
-              maximal <strong>250 Follower</strong> haben.
-            </p>
-          </div>
-        </article>
-
-        <article class="requirement">
-          <div class="req-icon">▦</div>
-          <div>
-            <h3>Maximale Streamtage: 4</h3>
-            <p>
-              Du darfst maximal <strong>4 Tage pro Woche</strong>
-              streamen.
-            </p>
-          </div>
-        </article>
-
-        <article class="requirement">
-          <div class="req-icon">◈</div>
-          <div>
-            <h3>Aktivität & Engagement</h3>
-            <p>
-              Du solltest regelmäßig aktiv sein und
-              dich an unserer Community beteiligen.
-            </p>
-          </div>
-        </article>
-
-        <article class="requirement">
-          <div class="req-icon">♢</div>
-          <div>
-            <h3>Respektvoller Umgang</h3>
-            <p>
-              Beleidigungen, Diskriminierung und
-              respektloses Verhalten werden nicht toleriert.
-            </p>
-          </div>
-        </article>
-
-        <article class="requirement">
-          <div class="req-icon">⌂</div>
-          <div>
-            <h3>Vertex 3 repräsentieren</h3>
-            <p>
-              Du repräsentierst unsere Community positiv
-              und hältst dich an die Serverregeln.
-            </p>
-          </div>
-        </article>
-
-        <article class="requirement">
-          <div class="req-icon">!</div>
-          <div>
-            <h3>Verantwortung der Rolle</h3>
-            <p>
-              Bei wiederholten Regelverstößen kann
-              die Streamer-Rolle entzogen werden.
-            </p>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- APPLICATION -->
-
-    <section class="section" id="bewerbung">
-      <h2 class="heading">Bewerbung zur Streamer-Rolle</h2>
-
-      <div class="application">
-
-        <p class="application-intro">
-          Du möchtest als Streamer Teil von Vertex 3 werden?
-          Dann fülle das Formular vollständig aus.
-          Unser Team prüft deine Anfrage und meldet sich bei dir.
-        </p>
-
-        <form id="streamerForm">
-
-          <div class="form-grid">
-
-            <div class="field">
-              <label for="discord">Dein Discord-Name <span>*</span></label>
-              <input id="discord" type="text"
-                     placeholder="z. B. LowyPenny"
-                     maxlength="60" required>
-            </div>
-
-            <div class="field">
-              <label for="twitch">Dein Twitch-Kanal <span>*</span></label>
-              <input id="twitch" type="url"
-                     placeholder="https://www.twitch.tv/deinkanal"
-                     pattern="https://(www\.)?twitch\.tv/[A-Za-z0-9_]+/?"
-                     required>
-            </div>
-
-            <div class="field">
-              <label for="followers">Aktuelle Followerzahl <span>*</span></label>
-              <input id="followers" type="number"
-                     min="0" max="250"
-                     placeholder="z. B. 120" required>
-            </div>
-
-            <div class="field">
-              <label for="days">Streamtage pro Woche <span>*</span></label>
-              <select id="days" required>
-                <option value="">Bitte auswählen</option>
-                <option value="1">1 Tag</option>
-                <option value="2">2 Tage</option>
-                <option value="3">3 Tage</option>
-                <option value="4">4 Tage</option>
-              </select>
-            </div>
-
-            <div class="field full">
-              <label for="content">Welche Inhalte streamst du?</label>
-              <input id="content" type="text"
-                     placeholder="z. B. Overwatch, Dead by Daylight ...">
-            </div>
-
-            <div class="field full">
-              <label for="motivation">
-                Warum möchtest du Streamer bei Vertex 3 werden? <span>*</span>
-              </label>
-              <textarea id="motivation"
-                        placeholder="Erzähle uns etwas über dich, deine Streams und deine Motivation ..."
-                        required></textarea>
-            </div>
-
-          </div>
-
-          <div class="notice">
-            Mit dem Absenden bestätigst du, dass deine Angaben korrekt sind
-            und du die Voraussetzungen und Regeln für die Streamer-Rolle akzeptierst.
-            Eine Bewerbung garantiert keine Aufnahme ins Streamer-Team.
-          </div>
-
-          <div class="form-bottom">
-            <span id="formStatus">
-              * Alle Pflichtfelder müssen ausgefüllt werden.
-            </span>
-
-            <button type="submit" class="button">
-              Bewerbung vorbereiten ↗
-            </button>
-          </div>
-
-        </form>
-
-      </div>
-    </section>
+    <div class="v3-big-logo" aria-label="Vertex 3 Logo">
+      V3
+    </div>
 
   </div>
 
+</section>
+
+<main class="container">
+
+  <!-- STREAMER PROFILE -->
+
+  <section class="section">
+
+    <h2 class="heading">Unsere Streamer</h2>
+
+    <article class="profile">
+
+      <div class="avatar">V3</div>
+
+      <div class="profile-info">
+
+        <h3>LowyPenny <span class="verified">✦</span></h3>
+
+        <a class="twitch-link"
+           href="https://www.twitch.tv/lowypenny"
+           target="_blank" rel="noopener">
+          ▣ twitch.tv/lowypenny ↗
+        </a>
+
+        <p>
+          Streamer bei Vertex 3 – Gaming, Community
+          und gemeinsame Runden!
+        </p>
+
+        <div class="tags">
+          <span class="tag">Overwatch</span>
+          <span class="tag">Dead by Daylight</span>
+          <span class="tag">Community</span>
+        </div>
+
+      </div>
+
+      <div class="profile-action">
+        <a class="button"
+           href="https://www.twitch.tv/lowypenny"
+           target="_blank" rel="noopener">
+          Zum Twitch-Kanal ↗
+        </a>
+      </div>
+
+    </article>
+
+  </section>
+
+  <!-- REQUIREMENTS -->
+
+  <section class="section">
+
+    <h2 class="heading">Voraussetzungen & Regeln</h2>
+
+    <div class="requirements">
+
+      <article class="requirement">
+        <div class="req-icon">♙</div>
+        <div>
+          <h3>Maximale Followerzahl: 250</h3>
+          <p>
+            Zum Zeitpunkt deiner Bewerbung darfst du
+            maximal <strong>250 Follower</strong> haben.
+          </p>
+        </div>
+      </article>
+
+      <article class="requirement">
+        <div class="req-icon">▦</div>
+        <div>
+          <h3>Maximale Streamtage: 4</h3>
+          <p>
+            Du darfst maximal <strong>4 Tage pro Woche</strong>
+            streamen.
+          </p>
+        </div>
+      </article>
+
+      <article class="requirement">
+        <div class="req-icon">◈</div>
+        <div>
+          <h3>Aktivität & Engagement</h3>
+          <p>
+            Du solltest regelmäßig aktiv sein und
+            dich an unserer Community beteiligen.
+          </p>
+        </div>
+      </article>
+
+      <article class="requirement">
+        <div class="req-icon">♢</div>
+        <div>
+          <h3>Respektvoller Umgang</h3>
+          <p>
+            Beleidigungen, Diskriminierung und
+            respektloses Verhalten werden nicht toleriert.
+          </p>
+        </div>
+      </article>
+
+      <article class="requirement">
+        <div class="req-icon">⌂</div>
+        <div>
+          <h3>Vertex 3 repräsentieren</h3>
+          <p>
+            Du repräsentierst unsere Community positiv
+            und hältst dich an die Serverregeln.
+          </p>
+        </div>
+      </article>
+
+      <article class="requirement">
+        <div class="req-icon">!</div>
+        <div>
+          <h3>Verantwortung der Rolle</h3>
+          <p>
+            Bei wiederholten Regelverstößen kann
+            die Streamer-Rolle entzogen werden.
+          </p>
+        </div>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- APPLICATION -->
+
+  <section class="section" id="bewerbung">
+
+    <h2 class="heading">Bewerbung zur Streamer-Rolle</h2>
+
+    <div class="application">
+
+      <p class="application-intro">
+        Du möchtest als Streamer Teil von Vertex 3 werden?
+        Dann fülle das Formular vollständig aus.
+        Unser Team prüft deine Anfrage und meldet sich bei dir.
+      </p>
+
+      <form id="streamerForm">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="discord">
+              Dein Discord-Name <span>*</span>
+            </label>
+            <input
+              id="discord"
+              type="text"
+              placeholder="z. B. LowyPenny"
+              maxlength="60"
+              required>
+          </div>
+
+          <div class="field">
+            <label for="twitch">
+              Dein Twitch-Kanal <span>*</span>
+            </label>
+            <input
+              id="twitch"
+              type="url"
+              placeholder="https://www.twitch.tv/deinkanal"
+              pattern="https://(www\.)?twitch\.tv/[A-Za-z0-9_]+/?"
+              required>
+          </div>
+
+          <div class="field">
+            <label for="followers">
+              Aktuelle Followerzahl <span>*</span>
+            </label>
+            <input
+              id="followers"
+              type="number"
+              min="0"
+              max="250"
+              placeholder="z. B. 120"
+              required>
+          </div>
+
+          <div class="field">
+            <label for="days">
+              Streamtage pro Woche <span>*</span>
+            </label>
+            <select id="days" required>
+              <option value="">Bitte auswählen</option>
+              <option value="1">1 Tag</option>
+              <option value="2">2 Tage</option>
+              <option value="3">3 Tage</option>
+              <option value="4">4 Tage</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label for="content">
+              Welche Inhalte streamst du?
+            </label>
+            <input
+              id="content"
+              type="text"
+              placeholder="z. B. Overwatch, Dead by Daylight ...">
+          </div>
+
+          <div class="field full">
+            <label for="motivation">
+              Warum möchtest du Streamer bei Vertex 3 werden? <span>*</span>
+            </label>
+            <textarea
+              id="motivation"
+              placeholder="Erzähle uns etwas über dich, deine Streams und deine Motivation ..."
+              required></textarea>
+          </div>
+
+        </div>
+
+        <div class="notice">
+          Mit dem Absenden bestätigst du, dass deine Angaben korrekt sind
+          und du die Voraussetzungen und Regeln für die Streamer-Rolle akzeptierst.
+          Eine Bewerbung garantiert keine Aufnahme ins Streamer-Team.
+        </div>
+
+        <div class="form-bottom">
+
+          <span id="formStatus">
+            * Alle Pflichtfelder müssen ausgefüllt werden.
+          </span>
+
+          <button type="submit" class="button">
+            Bewerbung vorbereiten ↗
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </section>
+
 </main>
+
+<!-- FOOTER -->
 
 <footer>
   <div class="container">
@@ -677,37 +891,37 @@
 </footer>
 
 <script>
-  const form = document.getElementById("streamerForm");
-  const status = document.getElementById("formStatus");
+const form = document.getElementById("streamerForm");
+const status = document.getElementById("formStatus");
 
-  form.addEventListener("submit", function(event) {
-    event.preventDefault();
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
 
-    if (!form.reportValidity()) return;
+  if (!form.reportValidity()) return;
 
-    const followers = Number(
-      document.getElementById("followers").value
-    );
+  const followers = Number(
+    document.getElementById("followers").value
+  );
 
-    const days = Number(
-      document.getElementById("days").value
-    );
+  const days = Number(
+    document.getElementById("days").value
+  );
 
-    if (followers > 250) {
-      status.textContent =
-        "Du darfst maximal 250 Follower haben.";
-      return;
-    }
-
-    if (days > 4 || days < 1) {
-      status.textContent =
-        "Du darfst zwischen 1 und maximal 4 Streamtage auswählen.";
-      return;
-    }
-
+  if (followers > 250) {
     status.textContent =
-      "Angaben erfolgreich geprüft! Die Discord-Übermittlung wird im nächsten Schritt eingerichtet.";
-  });
+      "Du darfst maximal 250 Follower haben.";
+    return;
+  }
+
+  if (days > 4 || days < 1) {
+    status.textContent =
+      "Du darfst zwischen 1 und maximal 4 Streamtage auswählen.";
+    return;
+  }
+
+  status.textContent =
+    "Angaben erfolgreich geprüft! Die Discord-Übermittlung wird im nächsten Schritt eingerichtet.";
+});
 </script>
 
 </body>
