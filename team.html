@@ -174,40 +174,24 @@ a {
   margin: 0;
 }
 
-/* KORRIGIERTES V3 LOGO */
+/* LOGO – WIE AUF DER REGELWERK-SEITE */
 
 .v3-big-logo {
-  position: relative;
+  width: 125px;
+  height: 125px;
   flex-shrink: 0;
-  width: 126px;
-  height: 126px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   border: 3px solid #b448ed;
   border-radius: 50%;
-  color: #fff;
-  font-size: 67px;
+  font-size: 48px;
   font-weight: 900;
   font-style: italic;
-  letter-spacing: -5px;
+  color: white;
   text-shadow: 0 0 20px #c05cff;
   box-shadow:
-    0 0 20px #a43be966,
+    0 0 25px #a43be966,
     inset 0 0 25px #a43be933;
-  background: #180d25aa;
-}
-
-.v3-big-logo .logo-three {
-  position: absolute;
-  top: 17px;
-  right: 23px;
-  color: #c04dff;
-  font-size: 29px;
-  font-weight: 900;
-  font-style: normal;
-  line-height: 1;
-  text-shadow: 0 0 15px #c05cff;
 }
 
 /* TEAM BEREICHE */
@@ -377,7 +361,7 @@ footer strong {
 
 /* MOBILE */
 
-@media (max-width: 800px) {
+@media (max-width: 850px) {
   .v3-header {
     flex-direction: column;
     padding: 15px 4%;
@@ -388,15 +372,9 @@ footer strong {
   }
 
   .v3-big-logo {
-    width: 95px;
-    height: 95px;
-    font-size: 52px;
-  }
-
-  .v3-big-logo .logo-three {
-    top: 12px;
-    right: 17px;
-    font-size: 23px;
+    width: 90px;
+    height: 90px;
+    font-size: 37px;
   }
 }
 
@@ -432,16 +410,9 @@ footer strong {
   }
 
   .v3-big-logo {
-    width: 68px;
-    height: 68px;
-    font-size: 38px;
-    letter-spacing: -3px;
-  }
-
-  .v3-big-logo .logo-three {
-    top: 8px;
-    right: 12px;
-    font-size: 17px;
+    width: 65px;
+    height: 65px;
+    font-size: 28px;
   }
 
   .v3-hero-text p {
@@ -477,6 +448,7 @@ footer strong {
 
 <section class="v3-team-hero">
   <div class="v3-hero-inner">
+
     <div class="v3-hero-text">
       <div class="v3-hero-label">VERTEX 3 – TEAM</div>
       <h1>Unser <span>Team</span></h1>
@@ -487,8 +459,9 @@ footer strong {
     </div>
 
     <div class="v3-big-logo" aria-label="Vertex 3 Logo">
-      V<span class="logo-three">3</span>
+      V3
     </div>
+
   </div>
 </section>
 
@@ -503,6 +476,7 @@ footer strong {
         <li>Team koordinieren</li>
       </ul>
     </div>
+
     <div id="owner-list"></div>
   </section>
 
@@ -515,6 +489,7 @@ footer strong {
         <li>Technische Probleme lösen</li>
       </ul>
     </div>
+
     <div class="grid" id="admin-list"></div>
   </section>
 
@@ -527,6 +502,7 @@ footer strong {
         <li>Für ein faires Miteinander sorgen</li>
       </ul>
     </div>
+
     <div class="grid" id="mod-list"></div>
   </section>
 
@@ -539,6 +515,7 @@ footer strong {
         <li>Tickets bearbeiten</li>
       </ul>
     </div>
+
     <div class="grid" id="support-list"></div>
   </section>
 
@@ -547,8 +524,9 @@ footer strong {
 </main>
 
 <footer>
-  <strong>V³ VERTEX 3</strong><br>
+  <strong>V3 VERTEX 3</strong><br>
   Gaming · Community · Zusammenhalt
+
   <p>
     <a href="index.html">Zur Startseite</a> ·
     <a href="tickets.html">Support</a>
@@ -565,16 +543,19 @@ const taskLists = {
     "Entscheidungen",
     "Teamkoordination"
   ],
+
   admin: [
     "Verwaltung",
     "Organisation",
     "Technische Hilfe"
   ],
+
   mod: [
     "Regeln überwachen",
     "Konflikte klären",
     "Community schützen"
   ],
+
   support: [
     "Fragen beantworten",
     "Probleme lösen",
@@ -606,7 +587,7 @@ function createMemberCard(member, tasks, fixedName) {
 
   const avatar = document.createElement("img");
   avatar.className = "avatar";
-  avatar.src = member.avatar;
+  avatar.src = member.avatar || "";
   avatar.alt = "Discord-Profilbild";
 
   avatar.onerror = () => {
@@ -618,7 +599,7 @@ function createMemberCard(member, tasks, fixedName) {
 
   const name = document.createElement("h3");
   name.textContent =
-    fixedName || member.displayName || member.username;
+    fixedName || member.displayName || member.username || "Unbekannt";
 
   const role = document.createElement("span");
   role.className = "role";
@@ -658,6 +639,7 @@ function renderGroup(id, members, tasks) {
     empty.className = "empty";
     empty.textContent =
       "Aktuell keine Mitglieder in diesem Bereich.";
+
     container.append(empty);
     return;
   }
@@ -674,13 +656,19 @@ async function loadTeam() {
     document.getElementById("connection-status");
 
   try {
-    const response = await fetch(TEAM_API);
+    const response = await fetch(TEAM_API, {
+      cache: "no-store"
+    });
 
     if (!response.ok) {
       throw new Error("API-Fehler: " + response.status);
     }
 
     const members = await response.json();
+
+    if (!Array.isArray(members)) {
+      throw new Error("Ungültige Teamdaten erhalten.");
+    }
 
     const owner = members.find(member =>
       member.role === "SB - Server - Besitzer"
@@ -713,6 +701,7 @@ async function loadTeam() {
       empty.className = "empty";
       empty.textContent =
         "Serverbesitzer konnte nicht geladen werden.";
+
       ownerContainer.append(empty);
     }
 
@@ -724,7 +713,8 @@ async function loadTeam() {
       "Discord verbunden · Teamdaten aktuell";
 
   } catch (error) {
-    console.error(error);
+    console.error("Team konnte nicht geladen werden:", error);
+
     connection.textContent =
       "Discord-Verbindung momentan nicht verfügbar.";
   }
