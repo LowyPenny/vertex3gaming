@@ -44,12 +44,7 @@ a {
   text-decoration: none;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* NAVIGATION – EINHEITLICH MIT DEN ANDEREN SEITEN */
+/* NAVIGATION */
 
 .v3-header {
   position: relative;
@@ -69,7 +64,7 @@ a {
   display: flex;
   align-items: center;
   gap: 12px;
-  color: white;
+  color: #fff;
   font-size: 22px;
   font-weight: 900;
   white-space: nowrap;
@@ -82,9 +77,8 @@ a {
   place-items: center;
   border-radius: 12px;
   background: linear-gradient(135deg,#e0c3ff,#a23ce0 65%,#57158f);
-  color: white;
+  color: #fff;
   font-size: 21px;
-  font-weight: 900;
   box-shadow: 0 0 22px #a64de055;
 }
 
@@ -120,7 +114,7 @@ a {
   font-weight: 700;
 }
 
-/* EINHEITLICHES VIOLETTES BANNER */
+/* HERO */
 
 .v3-hero {
   position: relative;
@@ -195,8 +189,6 @@ a {
   font-size: 15px;
 }
 
-/* GROSSES V3-LOGO */
-
 .v3-big-logo {
   width: 125px;
   height: 125px;
@@ -215,7 +207,7 @@ a {
     inset 0 0 25px #a43be933;
 }
 
-/* INHALT */
+/* CONTENT */
 
 .container {
   width: min(1120px,90%);
@@ -238,12 +230,12 @@ main {
   border-left: 4px solid var(--purple);
 }
 
-/* STREAMER-PROFIL */
+/* STREAMER PROFILE */
 
 .profile {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 22px;
   padding: 24px;
   background:
     radial-gradient(ellipse at 10% 100%,#7831a544,transparent 55%),
@@ -260,8 +252,8 @@ main {
 }
 
 .avatar {
-  width: 130px;
-  height: 130px;
+  width: 120px;
+  height: 120px;
   flex-shrink: 0;
   display: grid;
   place-items: center;
@@ -317,6 +309,78 @@ main {
   font-size: 12px;
 }
 
+/* SOCIAL MEDIA */
+
+.social-area {
+  flex-shrink: 0;
+  padding: 5px 22px;
+  border-left: 1px solid #59416a;
+  border-right: 1px solid #59416a;
+}
+
+.social-title {
+  color: white;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 13px;
+  text-align: center;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.social-link {
+  width: 65px;
+  min-height: 75px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #d5c9df;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 11px;
+  transition: transform .2s,background .2s;
+}
+
+.social-link:hover {
+  transform: translateY(-4px);
+  background: #4a245a55;
+}
+
+.social-icon {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: white;
+  font-size: 22px;
+  font-weight: 900;
+  background: #21172d;
+  border: 1px solid #70418b;
+}
+
+.tiktok-icon {
+  background: linear-gradient(135deg,#141414,#303030);
+}
+
+.youtube-icon {
+  background: #e62117;
+}
+
+.instagram-icon {
+  background: linear-gradient(135deg,#7145c9,#d52d86,#f6a33b);
+}
+
+.twitch-icon {
+  background: #7041b8;
+}
+
 .profile-action {
   flex-shrink: 0;
 }
@@ -340,7 +404,7 @@ main {
   filter: brightness(1.13);
 }
 
-/* VORAUSSETZUNGEN UND REGELN */
+/* REQUIREMENTS */
 
 .requirements {
   display: grid;
@@ -390,7 +454,7 @@ main {
   color: var(--light);
 }
 
-/* BEWERBUNGSFORMULAR */
+/* APPLICATION FORM */
 
 .application {
   background: var(--panel);
@@ -501,21 +565,19 @@ footer {
   font-size: 13px;
 }
 
-/* SMARTPHONE */
+footer strong {
+  color: white;
+}
 
-@media(max-width: 850px) {
-  .v3-header {
-    flex-direction: column;
-    padding: 15px 4%;
-  }
+/* RESPONSIVE */
 
-  .v3-nav {
-    gap: 13px;
-  }
-
+@media(max-width: 1000px) {
   .profile {
-    align-items: flex-start;
     flex-wrap: wrap;
+  }
+
+  .social-area {
+    flex: 1;
   }
 
   .profile-action {
@@ -525,6 +587,17 @@ footer {
   .profile-action .button {
     width: 100%;
     text-align: center;
+  }
+}
+
+@media(max-width: 850px) {
+  .v3-header {
+    flex-direction: column;
+    padding: 15px 4%;
+  }
+
+  .v3-nav {
+    gap: 13px;
   }
 }
 
@@ -553,9 +626,9 @@ footer {
   }
 
   .avatar {
-    width: 95px;
-    height: 95px;
-    font-size: 32px;
+    width: 85px;
+    height: 85px;
+    font-size: 30px;
   }
 
   .application {
@@ -578,6 +651,19 @@ footer {
 
   .profile-info h3 {
     font-size: 21px;
+  }
+
+  .social-area {
+    width: 100%;
+    flex-basis: 100%;
+    border: 0;
+    border-top: 1px solid #59416a;
+    border-bottom: 1px solid #59416a;
+    padding: 15px 0;
+  }
+
+  .social-links {
+    gap: 20px;
   }
 
   .section {
@@ -622,7 +708,10 @@ footer {
   <div class="v3-hero-inner">
 
     <div class="v3-hero-text">
-      <div class="v3-hero-label">VERTEX 3 · STREAMER PROGRAMM</div>
+
+      <div class="v3-hero-label">
+        VERTEX 3 · STREAMER PROGRAMM
+      </div>
 
       <h1>Unsere <span>Streamer</span></h1>
 
@@ -631,6 +720,7 @@ footer {
         Informationen zur Streamer-Rolle bei Vertex 3.
         Zeig deine Gaming-Momente und werde Teil unserer Community.
       </p>
+
     </div>
 
     <div class="v3-big-logo" aria-label="Vertex 3 Logo">
@@ -676,12 +766,56 @@ footer {
 
       </div>
 
+      <!-- SOCIAL MEDIA LINKS -->
+
+      <div class="social-area">
+
+        <div class="social-title">Weitere Kanäle</div>
+
+        <div class="social-links">
+
+          <a class="social-link"
+             href="https://www.tiktok.com/@hex.ragebait"
+             target="_blank" rel="noopener"
+             aria-label="TikTok von HEX">
+
+            <span class="social-icon tiktok-icon">♪</span>
+            TikTok
+
+          </a>
+
+          <a class="social-link"
+             href="https://www.youtube.com/@lowypenny"
+             target="_blank" rel="noopener"
+             aria-label="YouTube von LowyPenny">
+
+            <span class="social-icon youtube-icon">▶</span>
+            YouTube
+
+          </a>
+
+          <a class="social-link"
+             href="https://www.instagram.com/hex.ragebait/"
+             target="_blank" rel="noopener"
+             aria-label="Instagram von HEX">
+
+            <span class="social-icon instagram-icon">◎</span>
+            Instagram
+
+          </a>
+
+        </div>
+
+      </div>
+
       <div class="profile-action">
+
         <a class="button"
            href="https://www.twitch.tv/lowypenny"
            target="_blank" rel="noopener">
           Zum Twitch-Kanal ↗
         </a>
+
       </div>
 
     </article>
@@ -920,7 +1054,7 @@ form.addEventListener("submit", function(event) {
   }
 
   status.textContent =
-    "Angaben erfolgreich geprüft! Die Discord-Übermittlung wird im nächsten Schritt eingerichtet.";
+    "Angaben erfolgreich geprüft! Die Discord-Übermittlung wird noch eingerichtet.";
 });
 </script>
 
