@@ -38,6 +38,7 @@ body::after {
   filter: blur(130px);
   opacity: .16;
   pointer-events: none;
+  z-index: 0;
 }
 
 body::before {
@@ -157,6 +158,117 @@ h1 span {
   line-height: 1.9;
 }
 
+/* COMMUNITY NEWS */
+
+.vertex-news {
+  width: 100%;
+  max-width: 650px;
+  margin: 35px auto 0;
+  padding: 25px;
+  background: rgba(25, 13, 39, .85);
+  border: 1px solid rgba(183, 91, 255, .45);
+  border-radius: 16px;
+  text-align: left;
+  box-shadow: 0 0 22px rgba(153, 55, 255, .12);
+  transition: .3s ease;
+}
+
+.vertex-news:hover {
+  border-color: rgba(193, 122, 255, .75);
+  box-shadow: 0 0 28px rgba(153, 55, 255, .18);
+}
+
+.news-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.news-label {
+  color: #d49aff;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.news-badge {
+  color: #d49aff;
+  border: 1px solid #8545ad;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.vertex-news h2 {
+  color: #fff;
+  font-size: 24px;
+  line-height: 1.4;
+  margin-bottom: 15px;
+}
+
+.vertex-news h2 span {
+  color: #c477ff;
+}
+
+.vertex-news p {
+  color: #bdb4c9;
+  font-size: 13px;
+  line-height: 1.9;
+  margin-bottom: 14px;
+}
+
+.news-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(186, 91, 255, .55),
+    transparent
+  );
+  margin: 22px 0;
+}
+
+.news-info {
+  background: rgba(145, 55, 200, .12);
+  border: 1px solid rgba(180, 100, 230, .2);
+  border-radius: 12px;
+  padding: 18px;
+  margin: 20px 0;
+}
+
+.news-info h3 {
+  color: #d49aff;
+  font-size: 12px;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.news-info ul {
+  color: #c9bfd4;
+  font-size: 12px;
+  line-height: 2.2;
+  padding-left: 19px;
+}
+
+.news-info li::marker {
+  color: #c477ff;
+}
+
+.news-footer {
+  color: #a99bb8;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+
+/* FORTSCHRITT */
+
 .fortschritt {
   max-width: 510px;
   margin: 40px auto 0;
@@ -196,6 +308,8 @@ h1 span {
   to { width: 75%; }
 }
 
+/* DISCORD */
+
 .discord {
   display: inline-block;
   margin-top: 38px;
@@ -226,13 +340,22 @@ h1 span {
   line-height: 2.2;
 }
 
+/* MOBILE */
+
 @media(max-width: 550px) {
+  body {
+    padding: 15px;
+    align-items: flex-start;
+  }
+
   .container {
-    padding: 40px 20px;
+    padding: 40px 18px;
+    margin: 10px 0;
   }
 
   .brand {
     letter-spacing: 5px;
+    font-size: 12px;
   }
 
   .beschreibung {
@@ -242,6 +365,28 @@ h1 span {
   .status {
     font-size: 10px;
     letter-spacing: 1px;
+  }
+
+  .vertex-news {
+    padding: 18px;
+    margin-top: 28px;
+  }
+
+  .vertex-news h2 {
+    font-size: 21px;
+  }
+
+  .vertex-news p {
+    font-size: 12px;
+  }
+
+  .news-label {
+    font-size: 10px;
+  }
+
+  .fortschritt-text {
+    font-size: 9px;
+    letter-spacing: .5px;
   }
 }
 </style>
@@ -265,155 +410,6 @@ h1 span {
 
   <h1>Wir sind bald <span>wieder da.</span></h1>
 
-<style>
-.vertex-news {
-    width: 100%;
-    max-width: 500px;
-    margin: 25px auto;
-    padding: 22px;
-    box-sizing: border-box;
-    background: rgba(25, 13, 39, 0.85);
-    border: 1px solid rgba(183, 91, 255, 0.45);
-    border-radius: 14px;
-    text-align: left;
-    box-shadow: 0 0 22px rgba(153, 55, 255, 0.12);
-}
-
-.vertex-news-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 20px;
-}
-
-.vertex-news-label {
-    color: #d49aff;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
-
-.vertex-news-badge {
-    color: #d49aff;
-    border: 1px solid #8545ad;
-    padding: 5px 9px;
-    border-radius: 20px;
-    font-size: 9px;
-    font-weight: bold;
-}
-
-.vertex-news h2 {
-    color: white;
-    font-size: 22px;
-    margin: 0 0 14px;
-}
-
-.vertex-news h2 span {
-    color: #c477ff;
-}
-
-.vertex-news p {
-    color: #bdb4c9;
-    font-size: 13px;
-    line-height: 1.8;
-    margin-bottom: 13px;
-}
-
-.vertex-news-info {
-    background: rgba(145, 55, 200, 0.12);
-    border: 1px solid rgba(180, 100, 230, 0.2);
-    border-radius: 10px;
-    padding: 15px;
-    margin-top: 18px;
-}
-
-.vertex-news-info h3 {
-    color: #d49aff;
-    font-size: 12px;
-    margin: 0 0 10px;
-}
-
-.vertex-news-info ul {
-    color: #c9bfd4;
-    font-size: 12px;
-    line-height: 2;
-    padding-left: 18px;
-    margin: 0;
-}
-
-.vertex-news-footer {
-    color: #a99bb8;
-    font-size: 11px;
-    text-align: center;
-    margin-top: 18px;
-}
-
-</style>
-
-<div class="vertex-news">
-
-    <div class="vertex-news-top">
-        <div class="vertex-news-label">
-            ✦ VERTEX 3 · COMMUNITY NEWS
-        </div>
-
-        <div class="vertex-news-badge">
-            ● AKTUELLES UPDATE
-        </div>
-    </div>
-
-    <h2>
-        Wir arbeiten an unserer
-        <span>Zukunft.</span>
-    </h2>
-
-    <p>
-        Aktuell befinden wir uns mitten in der Überarbeitung
-        unserer Website. Wir probieren verschiedene Designs
-        aus, planen neue Funktionen und überlegen, wie wir
-        VERTEX 3 für unsere Gaming-Community noch besser
-        gestalten können.
-    </p>
-
-    <p>
-        Unser Ziel ist es, nicht einfach irgendeine Website
-        online zu stellen, sondern eine Plattform zu schaffen,
-        auf der sich unsere Community wohlfühlt und gerne
-        zurückkommt.
-    </p>
-
-    <p>
-        Zugegeben: Beim Aufbau und bei der Gestaltung
-        strugglen wir momentan noch an einigen Stellen.
-        Wir testen, verändern und verbessern vieles, bis
-        wir mit dem Ergebnis wirklich zufrieden sind.
-    </p>
-
-    <div class="vertex-news-info">
-        <h3>✦ WAS STEHT ALS NÄCHSTES AN?</h3>
-        <ul>
-            <li>Website-Design weiterentwickeln</li>
-            <li>Neue Funktionen planen</li>
-            <li>Community-Erlebnis verbessern</li>
-            <li>Vorbereitungen für den Relaunch</li>
-        </ul>
-    </div>
-
-    <p>
-        Ihr möchtet schon jetzt Teil unserer Community
-        werden? Dann schaut gerne auf unserem Discord
-        vorbei. Wir freuen uns auf euch!
-    </p>
-
-    <div class="vertex-news-footer">
-        Vielen Dank für eure Geduld und euren Support.<br>
-        Euer VERTEX 3 Team
-    </div>
-
-</div>
-
   <p class="beschreibung">
     Unsere Website wird gerade überarbeitet und verbessert.
     Wir arbeiten daran, euch ein noch besseres Erlebnis
@@ -423,7 +419,77 @@ h1 span {
     Wir freuen uns darauf, euch bald wieder begrüßen zu dürfen.
   </p>
 
+  <!-- VERTEX 3 COMMUNITY NEWS -->
+
+  <section class="vertex-news">
+
+    <div class="news-header">
+      <div class="news-label">
+        ✦ VERTEX 3 · COMMUNITY NEWS
+      </div>
+
+      <div class="news-badge">
+        ● AKTUELLES UPDATE
+      </div>
+    </div>
+
+    <h2>
+      Wir arbeiten an unserer
+      <span>Zukunft.</span>
+    </h2>
+
+    <p>
+      Aktuell befinden wir uns mitten in der Überarbeitung
+      unserer Website. Wir probieren verschiedene Designs
+      aus, planen neue Funktionen und überlegen, wie wir
+      VERTEX 3 für unsere Gaming-Community noch besser
+      gestalten können.
+    </p>
+
+    <p>
+      Unser Ziel ist es, nicht einfach irgendeine Website
+      online zu stellen, sondern eine Plattform zu schaffen,
+      auf der sich unsere Community wohlfühlt und gerne
+      zurückkommt.
+    </p>
+
+    <p>
+      Zugegeben: Beim Aufbau und bei der Gestaltung
+      gibt es momentan noch einige Herausforderungen.
+      Wir testen, verändern und verbessern vieles, bis
+      wir mit dem Ergebnis wirklich zufrieden sind.
+    </p>
+
+    <div class="news-divider"></div>
+
+    <div class="news-info">
+      <h3>✦ WAS STEHT ALS NÄCHSTES AN?</h3>
+
+      <ul>
+        <li>Website-Design weiterentwickeln</li>
+        <li>Neue Funktionen planen</li>
+        <li>Community-Erlebnis verbessern</li>
+        <li>Vorbereitungen für den Relaunch</li>
+      </ul>
+    </div>
+
+    <p>
+      Ihr möchtet schon jetzt Teil unserer Community
+      werden? Dann schaut gerne auf unserem Discord
+      vorbei. Wir freuen uns auf euch!
+    </p>
+
+    <div class="news-footer">
+      Vielen Dank für eure Geduld und euren Support.<br>
+      Euer VERTEX 3 Team
+    </div>
+
+  </section>
+
+  <!-- FORTSCHRITTSBALKEN -->
+
   <div class="fortschritt">
+
     <div class="fortschritt-text">
       <span>FORTSCHRITT DER ÜBERARBEITUNG</span>
       <span>IN BEARBEITUNG</span>
@@ -432,7 +498,10 @@ h1 span {
     <div class="balken">
       <div class="balken-innen"></div>
     </div>
+
   </div>
+
+  <!-- DISCORD BUTTON -->
 
   <a class="discord"
      href="https://discord.gg/S5vSpGY2ZW"
@@ -440,6 +509,8 @@ h1 span {
      rel="noopener noreferrer">
     UNSER DISCORD-SERVER
   </a>
+
+  <!-- FOOTER -->
 
   <div class="fusszeile">
     © 2026 VERTEX 3
