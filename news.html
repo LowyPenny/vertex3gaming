@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<title>News | VERTEX 3</title>
+
+<style>
+:root {
+  --bg: #090711;
+  --panel: #15101f;
+  --purple: #a855f7;
+  --light: #c084fc;
+  --text: #f5f0fa;
+  --muted: #aaa0b8;
+  --border: rgba(183,91,255,.25);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background:
+    radial-gradient(ellipse at 50% 0%, #28103d 0%, transparent 50%),
+    var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+a { color: inherit; text-decoration: none; }
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(9,7,17,.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  max-width: 1200px;
+  margin: auto;
+  min-height: 76px;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  color: var(--light);
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: -2px;
+  white-space: nowrap;
+}
+
+.logo span { color: white; }
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+nav a {
+  color: #c7bfd1;
+  font-size: 13px;
+  transition: .2s;
+}
+
+nav a:hover, nav a.active { color: var(--light); }
+
+.discord {
+  background: linear-gradient(110deg,#7024ad,#a43be8);
+  padding: 12px 18px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+  box-shadow: 0 0 18px rgba(168,85,247,.2);
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 65px 24px 80px;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--light);
+  border: 1px solid var(--border);
+  background: rgba(145,55,200,.1);
+  border-radius: 30px;
+  padding: 9px 17px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(36px,6vw,57px);
+  font-weight: 900;
+  margin-bottom: 15px;
+}
+
+h1 span { color: var(--light); }
+
+.hero p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 15px;
+  background: rgba(20,14,30,.85);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 28px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter {
+  background: transparent;
+  color: #c8bfd2;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px 13px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.filter:hover, .filter.active {
+  color: white;
+  background: rgba(139,45,210,.25);
+  border-color: var(--border);
+}
+
+.search {
+  background: #0e0a16;
+  border: 1px solid var(--border);
+  color: white;
+  padding: 12px 15px;
+  border-radius: 9px;
+  outline: none;
+  min-width: 220px;
+}
+
+.search:focus { border-color: var(--purple); }
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 20px;
+}
+
+.news-card {
+  background: linear-gradient(145deg,rgba(32,18,47,.96),rgba(14,10,22,.98));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: .25s ease;
+}
+
+.news-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(192,132,252,.7);
+  box-shadow: 0 12px 35px rgba(120,40,180,.13);
+}
+
+.news-cover {
+  height: 155px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(168,85,247,.3),transparent 65%),
+    linear-gradient(135deg,#21102f,#100b19);
+  border-bottom: 1px solid var(--border);
+  font-size: 55px;
+}
+
+.news-content { padding: 19px; }
+
+.category {
+  display: inline-block;
+  color: #d8aaff;
+  background: rgba(145,55,200,.17);
+  border: 1px solid var(--border);
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.meta {
+  color: #968ba5;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.news-card h2 {
+  font-size: 19px;
+  line-height: 1.4;
+  margin-bottom: 11px;
+}
+
+.news-card p {
+  color: #bcb2c8;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.read-more {
+  display: inline-block;
+  color: var(--light);
+  font-size: 13px;
+  font-weight: bold;
+  margin-top: 17px;
+}
+
+.empty {
+  display: none;
+  text-align: center;
+  color: var(--muted);
+  padding: 50px 10px;
+  grid-column: 1/-1;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 28px 15px;
+  color: #8e829b;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+@media(max-width:850px) {
+  .news-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .nav { flex-wrap: wrap; justify-content: center; }
+}
+
+@media(max-width:580px) {
+  main { padding: 45px 15px 60px; }
+  .news-grid { grid-template-columns: 1fr; }
+  .toolbar { align-items: stretch; }
+  .search { width: 100%; }
+  nav { gap: 13px; }
+  .news-cover { height: 135px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="index.html">V³ <span>VERTEX 3</span></a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="team.html">Team</a>
+      <a href="tickets.html">Tickets</a>
+      <a href="rules.html">Regeln</a>
+      <a href="partners.html">Partner</a>
+      <a href="games.html">Games</a>
+      <a href="streamers.html">Streamer</a>
+      <a class="active" href="news.html">News</a>
+    </nav>
+
+    <a class="discord" href="https://discord.gg/S5vSpGY2ZW"
+       target="_blank" rel="noopener noreferrer">
+      DISCORD
+    </a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">✦ VERTEX 3 COMMUNITY</div>
+    <h1>Unsere <span>News.</span></h1>
+    <p>
+      Alle wichtigen Neuigkeiten, Updates und Ankündigungen
+      rund um unsere Gaming-Community.
+    </p>
+  </section>
+
+  <section class="toolbar">
+    <div class="filters">
+      <button class="filter active" data-filter="alle">Alle News</button>
+      <button class="filter" data-filter="Update">Updates</button>
+      <button class="filter" data-filter="Ankündigung">Ankündigungen</button>
+      <button class="filter" data-filter="Wartung">Wartungen</button>
+      <button class="filter" data-filter="Event">Events</button>
+    </div>
+
+    <input class="search" id="search"
+      type="search" placeholder="News durchsuchen ...">
+  </section>
+
+  <section class="news-grid" id="newsGrid">
+
+    <article class="news-card" data-category="Ankündigung">
+      <div class="news-cover">💜</div>
+      <div class="news-content">
+        <span class="category">ANKÜNDIGUNG</span>
+        <div class="meta">31. Dezember 2026 · VERTEX 3 Team</div>
+        <h2>Willkommen bei VERTEX 3!</h2>
+        <p>
+          Unsere Community-Website ist da! Entdecke unsere
+          Gaming-Community, lerne das Team kennen und bleib
+          über Neuigkeiten auf dem Laufenden.
+        </p>
+        <span class="read-more">VERTEX 3 · Gemeinsam spielen</span>
+      </div>
+    </article>
+
+    <article class="news-card" data-category="Update">
+      <div class="news-cover">🎮</div>
+      <div class="news-content">
+        <span class="category">UPDATE</span>
+        <div class="meta">Community · VERTEX 3 Team</div>
+        <h2>Unsere Gaming-Welt</h2>
+        <p>
+          Wir bauen unsere Gaming-Bereiche weiter aus.
+          Ob Dead by Daylight, Overwatch oder andere Games:
+          Bei uns steht gemeinsames Spielen im Mittelpunkt.
+        </p>
+        <span class="read-more">Stay connected. Stay Vertex.</span>
+      </div>
+    </article>
+
+    <article class="news-card" data-category="Event">
+      <div class="news-cover">✨</div>
+      <div class="news-content">
+        <span class="category">COMMUNITY</span>
+        <div class="meta">VERTEX 3 Community</div>
+        <h2>Gemeinsam wächst die Community</h2>
+        <p>
+          Du suchst Mitspieler oder möchtest neue Leute
+          kennenlernen? Schau auf unserem Discord vorbei
+          und werde Teil von VERTEX 3.
+        </p>
+        <a class="read-more"
+          href="https://discord.gg/S5vSpGY2ZW"
+          target="_blank" rel="noopener noreferrer">
+          Discord entdecken →
+        </a>
+      </div>
+    </article>
+
+    <div class="empty" id="empty">
+      Keine passenden News gefunden.
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  © 2026 VERTEX 3 · MIT LEIDENSCHAFT ERSTELLT.
+</footer>
+
+<script>
+const filters = document.querySelectorAll(".filter");
+const cards = document.querySelectorAll(".news-card");
+const search = document.getElementById("search");
+const empty = document.getElementById("empty");
+
+let selectedCategory = "alle";
+
+function updateNews() {
+  const term = search.value.toLowerCase().trim();
+  let visible = 0;
+
+  cards.forEach(card => {
+    const category = card.dataset.category;
+    const matchesCategory =
+      selectedCategory === "alle" ||
+      category === selectedCategory;
+
+    const matchesText =
+      card.innerText.toLowerCase().includes(term);
+
+    const show = matchesCategory && matchesText;
+    card.style.display = show ? "" : "none";
+
+    if (show) visible++;
+  });
+
+  empty.style.display = visible === 0 ? "block" : "none";
+}
+
+filters.forEach(button => {
+  button.addEventListener("click", () => {
+    filters.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    selectedCategory = button.dataset.filter;
+    updateNews();
+  });
+});
+
+search.addEventListener("input", updateNews);
+</script>
+
+</body>
+</html>
