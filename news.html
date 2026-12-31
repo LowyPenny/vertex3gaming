@@ -8,380 +8,57 @@
 <title>News | VERTEX 3</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 50% 30%, #28103d 0%, transparent 55%),
-    #090711;
-  color: #fff;
-  font-family: Arial, Helvetica, sans-serif;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-/* HEADER */
-
-header {
-  background: rgba(10, 7, 17, .97);
-  border-bottom: 1px solid rgba(183, 83, 255, .35);
-  padding: 22px 20px;
-  text-align: center;
-}
-
-.brand {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 16px;
-  font-size: 30px;
-  font-weight: 800;
-  margin-bottom: 30px;
-}
-
-.logo {
-  width: 58px;
-  height: 58px;
-  display: grid;
-  place-items: center;
-  border-radius: 17px;
-  background: linear-gradient(135deg, #c36aff, #7900c9);
-  box-shadow: 0 0 25px rgba(173, 65, 255, .45);
-  font-size: 27px;
-}
-
-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 25px;
-  flex-wrap: wrap;
-}
-
-nav a {
-  color: #d7d0df;
-  font-size: 16px;
-  padding: 8px 0;
-  transition: .2s;
-}
-
-nav a:hover,
-nav a.active {
-  color: #ce82ff;
-}
-
-nav a.active {
-  border-bottom: 3px solid #bd5aff;
-}
-
-.discord-button {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 14px 28px;
-  border-radius: 13px;
-  background: linear-gradient(110deg, #7524b5, #b13be5);
-  box-shadow: 0 0 22px rgba(169, 62, 255, .25);
-  font-weight: bold;
-  transition: .2s;
-}
-
-.discord-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 0 28px rgba(169, 62, 255, .5);
-}
-
-/* HERO */
-
-.hero {
-  position: relative;
-  overflow: hidden;
-  padding: 55px max(5%, calc((100% - 1200px) / 2));
-  border-bottom: 1px solid rgba(183, 83, 255, .3);
-  background:
-    radial-gradient(ellipse at 55% 60%, rgba(119, 30, 170, .35), transparent 60%),
-    linear-gradient(110deg, #120b1b, #1d0d2b);
-}
-
-.hero-content {
-  position: relative;
-  z-index: 1;
-}
-
-.eyebrow {
-  color: #d28aff;
-  font-weight: bold;
-  letter-spacing: 5px;
-  font-size: 13px;
-  margin-bottom: 12px;
-}
-
-.hero h1 {
-  font-size: clamp(36px, 6vw, 55px);
-  font-weight: 900;
-  margin-bottom: 14px;
-}
-
-.hero h1 span {
-  color: #c16aff;
-}
-
-.hero p {
-  color: #c9bfd4;
-  line-height: 1.8;
-  max-width: 700px;
-  font-size: 17px;
-}
-
-.hero-icon {
-  position: absolute;
-  right: max(6%, calc((100% - 1200px) / 2));
-  top: 50%;
-  transform: translateY(-50%);
-  width: 110px;
-  height: 110px;
-  display: grid;
-  place-items: center;
-  border: 3px solid #b94cff;
-  border-radius: 50%;
-  color: #d28aff;
-  font-size: 48px;
-  box-shadow: 0 0 28px rgba(185, 76, 255, .4);
-}
-
-/* NEWS CONTROLS */
-
-main {
-  max-width: 1250px;
-  margin: auto;
-  padding: 35px 22px 80px;
-}
-
-.controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 15px;
-  padding: 13px;
-  border: 1px solid rgba(176, 76, 226, .35);
-  border-radius: 18px;
-  background: rgba(17, 10, 27, .85);
-  margin-bottom: 28px;
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.filter {
-  border: 1px solid rgba(178, 76, 226, .3);
-  background: transparent;
-  color: #e8dff0;
-  border-radius: 30px;
-  padding: 11px 16px;
-  cursor: pointer;
-  font-weight: bold;
-  font-size: 13px;
-  transition: .2s;
-}
-
-.filter:hover,
-.filter.active {
-  background: linear-gradient(110deg, #7824b9, #b13be5);
-  border-color: #bd65ff;
-  color: white;
-}
-
-.search {
-  min-width: 220px;
-  max-width: 290px;
-  width: 100%;
-  padding: 12px 15px;
-  border-radius: 12px;
-  border: 1px solid rgba(178, 76, 226, .4);
-  background: #100b18;
-  color: white;
-  outline: none;
-  font-size: 14px;
-}
-
-.search:focus {
-  border-color: #c16aff;
-  box-shadow: 0 0 12px rgba(193, 106, 255, .2);
-}
-
-/* NEWS GRID */
-
-.news-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-
-.news-card {
-  position: relative;
-  overflow: hidden;
-  min-width: 0;
-  padding: 23px;
-  border: 1px solid #8737ad;
-  border-radius: 20px;
-  background:
-    radial-gradient(ellipse at 100% 30%, rgba(112, 25, 167, .22), transparent 55%),
-    #120c1c;
-  box-shadow: 0 0 18px rgba(145, 44, 205, .08);
-  transition: .25s;
-}
-
-.news-card:hover {
-  transform: translateY(-4px);
-  border-color: #c16aff;
-  box-shadow: 0 0 25px rgba(168, 65, 240, .2);
-}
-
-.news-art {
-  height: 145px;
-  display: grid;
-  place-items: center;
-  margin-bottom: 18px;
-  border-radius: 15px;
-  background: linear-gradient(135deg, #251032, #160b21);
-  color: #c66aff;
-  font-size: 65px;
-  text-shadow: 0 0 25px #a83cff;
-}
-
-.news-tag {
-  display: inline-block;
-  padding: 7px 13px;
-  border-radius: 25px;
-  background: rgba(143, 43, 192, .35);
-  border: 1px solid rgba(191, 100, 255, .3);
-  color: #e4c4ff;
-  font-size: 12px;
-  font-weight: bold;
-  margin-bottom: 13px;
-}
-
-.news-card h2 {
-  font-size: 21px;
-  line-height: 1.4;
-  margin-bottom: 12px;
-}
-
-.news-card p {
-  color: #c8bfd1;
-  font-size: 14px;
-  line-height: 1.8;
-  margin-bottom: 20px;
-}
-
-.news-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  color: #bcb0ca;
-  font-size: 12px;
-  border-top: 1px solid rgba(170, 90, 220, .2);
-  padding-top: 15px;
-}
-
-.no-results {
-  display: none;
-  text-align: center;
-  color: #c9bfd4;
-  padding: 45px 10px;
-}
-
-/* FOOTER */
-
-footer {
-  text-align: center;
-  border-top: 1px solid rgba(155, 94, 190, .2);
-  padding: 25px;
-  color: #93869f;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-/* MOBILE */
-
-@media (max-width: 850px) {
-  .news-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .hero-icon {
-    width: 85px;
-    height: 85px;
-    font-size: 36px;
-  }
-}
-
-@media (max-width: 600px) {
-  header {
-    padding: 20px 12px;
-  }
-
-  .brand {
-    font-size: 27px;
-    margin-bottom: 25px;
-  }
-
-  nav {
-    gap: 17px;
-  }
-
-  nav a {
-    font-size: 14px;
-  }
-
-  .hero {
-    padding: 42px 25px;
-  }
-
-  .hero-icon {
-    display: none;
-  }
-
-  .hero p {
-    font-size: 15px;
-  }
-
-  main {
-    padding: 25px 15px 60px;
-  }
-
-  .controls {
-    justify-content: center;
-  }
-
-  .filters {
-    justify-content: center;
-  }
-
-  .search {
-    max-width: none;
-  }
-
-  .news-grid {
-    grid-template-columns: 1fr;
-  }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#28103d 0%,transparent 55%),#090711;color:#fff;font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+header{background:rgba(10,7,17,.97);border-bottom:1px solid rgba(183,83,255,.35);padding:22px 20px;text-align:center}
+.brand{display:flex;justify-content:center;align-items:center;gap:16px;font-size:30px;font-weight:800;margin-bottom:25px}
+.logo{width:58px;height:58px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(135deg,#c36aff,#7900c9);box-shadow:0 0 25px #ad41ff73;font-size:27px}
+nav{display:flex;justify-content:center;align-items:center;gap:25px;flex-wrap:wrap}
+nav a{color:#d7d0df;font-size:16px;padding:8px 0}
+nav a:hover,nav a.active{color:#ce82ff}
+nav a.active{border-bottom:3px solid #bd5aff}
+.discord-button,.login-button,.publish-button{display:inline-block;padding:13px 22px;border:0;border-radius:13px;background:linear-gradient(110deg,#7524b5,#b13be5);color:white;font-weight:bold;cursor:pointer}
+.discord-button{margin-top:20px}
+.login-button{margin-top:20px;margin-left:10px}
+button:hover{filter:brightness(1.15)}
+.hero{position:relative;overflow:hidden;padding:55px max(5%,calc((100% - 1200px)/2));border-bottom:1px solid #b753ff4d;background:radial-gradient(ellipse at 55% 60%,#771eaa59,transparent 60%),linear-gradient(110deg,#120b1b,#1d0d2b)}
+.eyebrow{color:#d28aff;font-weight:bold;letter-spacing:5px;font-size:13px;margin-bottom:12px}
+.hero h1{font-size:clamp(36px,6vw,55px);font-weight:900;margin-bottom:14px}
+.hero h1 span{color:#c16aff}
+.hero p{color:#c9bfd4;line-height:1.8;max-width:700px;font-size:17px}
+.hero-icon{position:absolute;right:max(6%,calc((100% - 1200px)/2));top:50%;transform:translateY(-50%);width:110px;height:110px;display:grid;place-items:center;border:3px solid #b94cff;border-radius:50%;color:#d28aff;font-size:48px;box-shadow:0 0 28px #b94cff66}
+main{max-width:1250px;margin:auto;padding:35px 22px 80px}
+.admin-panel{display:none;margin-bottom:25px;padding:24px;border:1px solid #a34bd1;border-radius:18px;background:#160d21;box-shadow:0 0 22px #912ccd22}
+.admin-panel h2{color:#d28aff;margin-bottom:8px}
+.admin-panel p{color:#c9bfd4;font-size:14px;margin-bottom:16px}
+.form-grid{display:grid;gap:13px}
+.admin-panel input,.admin-panel textarea,.admin-panel select{width:100%;padding:13px;border:1px solid #75418c;border-radius:10px;background:#0d0915;color:white;font:inherit}
+.admin-panel textarea{min-height:130px;resize:vertical}
+.publish-button{margin-top:14px}
+.status{margin-top:12px;color:#d9b6f4;font-size:14px}
+.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;padding:13px;border:1px solid #b04ce259;border-radius:18px;background:#110a1bd9;margin-bottom:28px}
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.filter{border:1px solid #b24ce24d;background:transparent;color:#e8dff0;border-radius:30px;padding:11px 16px;cursor:pointer;font-weight:bold;font-size:13px}
+.filter:hover,.filter.active{background:linear-gradient(110deg,#7824b9,#b13be5);border-color:#bd65ff;color:white}
+.search{min-width:220px;max-width:290px;width:100%;padding:12px 15px;border-radius:12px;border:1px solid #b24ce266;background:#100b18;color:white;outline:none;font-size:14px}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.news-card{position:relative;overflow:hidden;min-width:0;padding:23px;border:1px solid #8737ad;border-radius:20px;background:radial-gradient(ellipse at 100% 30%,#7019a738,transparent 55%),#120c1c;box-shadow:0 0 18px #912ccd14;transition:.25s}
+.news-card:hover{transform:translateY(-4px);border-color:#c16aff;box-shadow:0 0 25px #a841f033}
+.news-art{height:145px;display:grid;place-items:center;margin-bottom:18px;border-radius:15px;background:linear-gradient(135deg,#251032,#160b21);color:#c66aff;font-size:65px;text-shadow:0 0 25px #a83cff}
+.news-tag{display:inline-block;padding:7px 13px;border-radius:25px;background:#8f2bc059;border:1px solid #bf64ff4d;color:#e4c4ff;font-size:12px;font-weight:bold;margin-bottom:13px}
+.news-card h2{font-size:21px;line-height:1.4;margin-bottom:12px}
+.news-card p{color:#c8bfd1;font-size:14px;line-height:1.8;margin-bottom:20px;white-space:pre-wrap;overflow-wrap:anywhere}
+.news-meta{display:flex;flex-wrap:wrap;gap:14px;color:#bcb0ca;font-size:12px;border-top:1px solid #aa5adc33;padding-top:15px}
+.news-meta a{color:#d28aff;text-decoration:underline}
+.no-results{text-align:center;color:#c9bfd4;padding:45px 10px}
+footer{text-align:center;border-top:1px solid #9b5ebe33;padding:25px;color:#93869f;font-size:12px;letter-spacing:1px}
+@media(max-width:850px){.news-grid{grid-template-columns:repeat(2,1fr)}.hero-icon{width:85px;height:85px;font-size:36px}}
+@media(max-width:600px){header{padding:20px 12px}.brand{font-size:27px}nav{gap:17px}nav a{font-size:14px}.hero{padding:42px 25px}.hero-icon{display:none}.hero p{font-size:15px}main{padding:25px 15px 60px}.controls{justify-content:center}.filters{justify-content:center}.search{max-width:none}.news-grid{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
-
 <header>
   <div class="brand">
     <div class="logo">V3</div>
@@ -399,28 +76,35 @@ footer {
     <a href="news.html" class="active">News</a>
   </nav>
 
-  <a class="discord-button"
-     href="https://discord.gg/S5vSpGY2ZW"
-     target="_blank"
-     rel="noopener noreferrer">
-    Discord ↗
-  </a>
+  <a class="discord-button" href="https://discord.gg/S5vSpGY2ZW" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+  <button class="login-button" id="loginButton" type="button">🔐 Als Admin anmelden</button>
 </header>
 
 <section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">VERTEX 3 – NEWS</div>
-    <h1>Aktuelle <span>News</span></h1>
-    <p>
-      Alle wichtigen Neuigkeiten, Updates und Ankündigungen
-      rund um Vertex 3.
-    </p>
-  </div>
-
+  <div class="eyebrow">VERTEX 3 – NEWS</div>
+  <h1>Aktuelle <span>News</span></h1>
+  <p>Alle wichtigen Neuigkeiten, Updates und Ankündigungen rund um Vertex 3.</p>
   <div class="hero-icon">▤</div>
 </section>
 
 <main>
+  <section class="admin-panel" id="adminPanel">
+    <h2>✍️ News veröffentlichen</h2>
+    <p id="loginInfo">Mit Discord angemeldet.</p>
+
+    <form id="newsForm" class="form-grid">
+      <input id="newsTitle" type="text" maxlength="120" placeholder="Titel deiner News" required>
+      <select id="newsCategory" required>
+        <option value="announcement">Ankündigung</option>
+        <option value="update">Update</option>
+        <option value="maintenance">Wartung</option>
+        <option value="event">Event</option>
+      </select>
+      <textarea id="newsContent" maxlength="4000" placeholder="Schreibe hier deine News ..." required></textarea>
+      <button class="publish-button" id="publishButton" type="submit">News veröffentlichen</button>
+    </form>
+    <div class="status" id="editorStatus"></div>
+  </section>
 
   <section class="controls">
     <div class="filters">
@@ -430,117 +114,223 @@ footer {
       <button class="filter" data-filter="maintenance">🔧 Wartungen</button>
       <button class="filter" data-filter="event">☆ Events</button>
     </div>
-
-    <input
-      class="search"
-      id="newsSearch"
-      type="search"
-      placeholder="⌕ News durchsuchen ..."
-      aria-label="News durchsuchen">
+    <input class="search" id="newsSearch" type="search" placeholder="⌕ News durchsuchen ..." aria-label="News durchsuchen">
   </section>
 
-  <section class="news-grid" id="newsGrid">
-
-    <article class="news-card" data-category="announcement">
-      <div class="news-art">V³</div>
-      <span class="news-tag">⚑ Ankündigung</span>
-      <h2>Willkommen bei Vertex 3!</h2>
-      <p>
-        Unsere Community-Website ist online! Entdecke
-        unsere Seiten, lerne das Team kennen und bleib
-        über alles rund um Vertex 3 informiert.
-      </p>
-      <div class="news-meta">
-        <span>▣ 31. Dez. 2026</span>
-        <span>♙ Vertex3 Team</span>
-      </div>
-    </article>
-
-    <article class="news-card" data-category="update">
-      <div class="news-art">⚙</div>
-      <span class="news-tag">↓ Update</span>
-      <h2>Website Update</h2>
-      <p>
-        Wir entwickeln unsere Website stetig weiter.
-        Neue Funktionen und Verbesserungen sollen
-        das Community-Erlebnis noch besser machen.
-      </p>
-      <div class="news-meta">
-        <span>▣ 31. Dez. 2026</span>
-        <span>♙ Vertex3 Team</span>
-      </div>
-    </article>
-
-    <article class="news-card" data-category="event">
-      <div class="news-art">🎮</div>
-      <span class="news-tag">☆ Event</span>
-      <h2>Community gemeinsam erleben!</h2>
-      <p>
-        Bleib auf unserem Discord auf dem Laufenden
-        und entdecke gemeinsame Gaming-Runden,
-        Aktionen und Community-Events.
-      </p>
-      <div class="news-meta">
-        <span>▣ 31. Dez. 2026</span>
-        <span>♙ Vertex3 Team</span>
-      </div>
-    </article>
-
-  </section>
-
-  <div class="no-results" id="noResults">
-    Keine passenden News gefunden.
-  </div>
-
+  <section class="news-grid" id="newsGrid"></section>
+  <div class="no-results" id="noResults">Noch keine News vorhanden.</div>
 </main>
 
-<footer>
-  © 2026 VERTEX 3 · MIT LEIDENSCHAFT ERSTELLT.
-</footer>
+<footer>© 2027 VERTEX 3 · MIT LEIDENSCHAFT ERSTELLT.</footer>
 
 <script>
-const filterButtons = document.querySelectorAll(".filter");
-const searchInput = document.getElementById("newsSearch");
-const cards = document.querySelectorAll(".news-card");
+const API = "https://vertex3-api.snowishow3.workers.dev";
+const loginButton = document.getElementById("loginButton");
+const adminPanel = document.getElementById("adminPanel");
+const editorStatus = document.getElementById("editorStatus");
+const newsGrid = document.getElementById("newsGrid");
 const noResults = document.getElementById("noResults");
+const searchInput = document.getElementById("newsSearch");
 
+let sessionToken = sessionStorage.getItem("v3_session") || "";
+let allNews = [];
 let activeFilter = "all";
 
-function filterNews() {
-  const search = searchInput.value.toLowerCase().trim();
-  let visible = 0;
+const categories = {
+  announcement: { label: "⚑ Ankündigung", icon: "V³" },
+  update: { label: "↓ Update", icon: "⚙" },
+  maintenance: { label: "🔧 Wartung", icon: "🔧" },
+  event: { label: "☆ Event", icon: "🎮" }
+};
 
-  cards.forEach(card => {
-    const category = card.dataset.category;
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("de-DE", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  });
+}
+
+async function checkLogin() {
+  if (!sessionToken) {
+    loginButton.textContent = "🔐 Als Admin anmelden";
+    adminPanel.style.display = "none";
+    return;
+  }
+
+  try {
+    const response = await fetch(API + "/auth/me", {
+      headers: { Authorization: "Bearer " + sessionToken }
+    });
+
+    if (!response.ok) throw new Error("Sitzung abgelaufen");
+
+    const data = await response.json();
+    loginButton.textContent = "Abmelden";
+    adminPanel.style.display = "block";
+    document.getElementById("loginInfo").textContent =
+      "Angemeldet als " + (data.user.displayName || data.user.username) +
+      ". Nur Serverbesitzer und Admins dürfen veröffentlichen.";
+  } catch (error) {
+    sessionStorage.removeItem("v3_session");
+    sessionToken = "";
+    adminPanel.style.display = "none";
+    loginButton.textContent = "🔐 Als Admin anmelden";
+  }
+}
+
+loginButton.addEventListener("click", () => {
+  if (sessionToken) {
+    sessionStorage.removeItem("v3_session");
+    sessionToken = "";
+    checkLogin();
+    return;
+  }
+
+  window.location.href = API + "/auth/login";
+});
+
+async function loadNews() {
+  try {
+    const response = await fetch(API + "/api/news", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) throw new Error("News konnten nicht geladen werden");
+
+    const data = await response.json();
+    allNews = Array.isArray(data.news) ? data.news : [];
+    renderNews();
+  } catch (error) {
+    newsGrid.innerHTML = "";
+    noResults.style.display = "block";
+    noResults.textContent = "News konnten gerade nicht geladen werden. Bitte später erneut versuchen.";
+  }
+}
+
+function renderNews() {
+  const search = searchInput.value.toLowerCase().trim();
+
+  const filtered = allNews.filter(news => {
+    const category = news.category || "announcement";
     const matchesCategory =
       activeFilter === "all" || category === activeFilter;
 
     const matchesSearch =
-      card.textContent.toLowerCase().includes(search);
+      (news.title + " " + news.content + " " +
+       (news.author?.displayName || "")).toLowerCase().includes(search);
 
-    const show = matchesCategory && matchesSearch;
-
-    card.style.display = show ? "" : "none";
-
-    if (show) visible++;
+    return matchesCategory && matchesSearch;
   });
 
-  noResults.style.display = visible === 0 ? "block" : "none";
+  newsGrid.innerHTML = filtered.map(news => {
+    const category = categories[news.category] || categories.announcement;
+    const author = news.author?.displayName || "Vertex3 Team";
+    const role = news.author?.roleLabel || "Team";
+    const discordUrl = news.discordUrl
+      ? `<a href="${escapeHTML(news.discordUrl)}" target="_blank" rel="noopener noreferrer">Discord-Beitrag ↗</a>`
+      : "";
+
+    return `
+      <article class="news-card">
+        <div class="news-art">${category.icon}</div>
+        <span class="news-tag">${category.label}</span>
+        <h2>${escapeHTML(news.title)}</h2>
+        <p>${escapeHTML(news.content)}</p>
+        <div class="news-meta">
+          <span>▣ ${formatDate(news.publishedAt || news.createdAt)}</span>
+          <span>♙ ${escapeHTML(author)} · ${escapeHTML(role)}</span>
+          ${discordUrl}
+        </div>
+      </article>
+    `;
+  }).join("");
+
+  noResults.style.display = filtered.length ? "none" : "block";
+  if (!filtered.length) {
+    noResults.textContent = allNews.length
+      ? "Keine passenden News gefunden."
+      : "Noch keine veröffentlichten News vorhanden.";
+  }
 }
 
-filterButtons.forEach(button => {
+document.querySelectorAll(".filter").forEach(button => {
   button.addEventListener("click", () => {
-    filterButtons.forEach(item => item.classList.remove("active"));
+    document.querySelectorAll(".filter").forEach(item =>
+      item.classList.remove("active")
+    );
     button.classList.add("active");
-
     activeFilter = button.dataset.filter;
-    filterNews();
+    renderNews();
   });
 });
 
-searchInput.addEventListener("input", filterNews);
-</script>
+searchInput.addEventListener("input", renderNews);
 
+document.getElementById("newsForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  if (!sessionToken) {
+    editorStatus.textContent = "Bitte zuerst mit Discord anmelden.";
+    return;
+  }
+
+  const button = document.getElementById("publishButton");
+  button.disabled = true;
+  button.textContent = "Wird eingereicht ...";
+  editorStatus.textContent = "";
+
+  try {
+    const response = await fetch(API + "/api/news", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + sessionToken
+      },
+      body: JSON.stringify({
+        title: document.getElementById("newsTitle").value.trim(),
+        content: document.getElementById("newsContent").value.trim(),
+        category: document.getElementById("newsCategory").value
+      })
+    });
+
+    const data = await response.json();
+
+    if (response.status === 403) {
+      throw new Error("Du bist nicht als Serverbesitzer oder Admin zum Veröffentlichen berechtigt.");
+    }
+
+    if (!response.ok) {
+      throw new Error(data.error || "Die News konnten nicht eingereicht werden.");
+    }
+
+    editorStatus.textContent =
+      "✅ News angenommen! Der Discord-Bot veröffentlicht sie gleich im News-Kanal.";
+    document.getElementById("newsForm").reset();
+
+    setTimeout(loadNews, 35000);
+  } catch (error) {
+    editorStatus.textContent = "❌ " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "News veröffentlichen";
+  }
+});
+
+checkLogin();
+loadNews();
+</script>
 </body>
 </html>
-
