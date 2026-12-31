@@ -2,7 +2,6 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <script src="../wartungsmodus.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100919">
@@ -47,12 +46,12 @@
   <main>
     <h1>VERTEX 3</h1>
     <p id="status">Discord-Anmeldung wird überprüft ...</p>
-    <a id="backLink" href="../tickets.html">Zurück zu den Tickets</a>
+    <a id="backLink" href="../news.html">Zurück zu den News</a>
   </main>
 
   <script>
     const API = "https://vertex3-api.snowishow3.workers.dev";
-    const TICKETS_URL = "../tickets.html";
+    const NEWS_URL = "../news.html";
 
     async function checkLogin() {
       const status = document.getElementById("status");
@@ -62,8 +61,6 @@
       if (params.has("error")) {
         status.textContent =
           "Discord-Anmeldung fehlgeschlagen. Bitte versuche es erneut.";
-
-        backLink.textContent = "Zur Ticketseite";
         return;
       }
 
@@ -119,21 +116,19 @@
         status.textContent =
           "Erfolgreich angemeldet! Willkommen, " +
           (data.user.displayName || data.user.username) +
-          "! Du wirst jetzt zu deinen Tickets weitergeleitet.";
+          "! Du wirst zu den News weitergeleitet.";
 
-        backLink.textContent = "Jetzt zu den Tickets";
+        backLink.textContent = "Jetzt zu den News";
 
         setTimeout(() => {
-          window.location.replace(TICKETS_URL);
+          window.location.replace(NEWS_URL);
         }, 1800);
 
       } catch (error) {
         console.error("Discord-Login:", error);
-
         status.textContent =
           "Anmeldung fehlgeschlagen. Bitte versuche es erneut.";
-
-        backLink.textContent = "Zur Ticketseite";
+        backLink.textContent = "Zurück zu den News";
       }
     }
 
