@@ -1,31 +1,151 @@
 
-/* =====================================
-   VERTEX 3 – ZENTRALE WARTUNGSSTEUERUNG
-   ===================================== */
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wartungsarbeiten | VERTEX 3</title>
 
-// true  = Wartungsmodus aktiv
-// false = Website wieder freigeben
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-const WARTUNG_AKTIV = false;
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: Arial, sans-serif;
+            color: #fff;
+            background:
+                radial-gradient(circle at top, #30205d 0%, transparent 45%),
+                #090914;
+        }
 
-(function () {
+        .container {
+            width: 100%;
+            max-width: 650px;
+            padding: 55px 35px;
+            text-align: center;
+            background: rgba(25, 22, 43, 0.94);
+            border: 1px solid rgba(160, 110, 255, 0.35);
+            border-radius: 22px;
+            box-shadow: 0 20px 70px rgba(0,0,0,0.5);
+        }
 
-    if (!WARTUNG_AKTIV) {
-        return;
-    }
+        .logo {
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            color: #b995ff;
+            margin-bottom: 35px;
+        }
 
-    // Die Wartungsseite selbst darf geöffnet bleiben.
-    const pfad = window.location.pathname;
+        .icon {
+            font-size: 65px;
+            margin-bottom: 22px;
+        }
 
-    const istWartungsseite =
-        pfad === "/" ||
-        pfad.endsWith("/index.html");
+        h1 {
+            font-size: clamp(30px, 6vw, 45px);
+            margin-bottom: 18px;
+        }
 
-    if (istWartungsseite) {
-        return;
-    }
+        h1 span {
+            color: #a879ff;
+        }
 
-    // Alle anderen Seiten zur Wartungsseite umleiten.
-    window.location.replace("/");
+        p {
+            color: #c5c1d3;
+            line-height: 1.7;
+            font-size: 16px;
+        }
 
-})();
+        .status {
+            display: inline-block;
+            margin: 28px 0;
+            padding: 11px 18px;
+            border-radius: 30px;
+            background: rgba(168, 121, 255, 0.13);
+            color: #c6a5ff;
+            border: 1px solid rgba(168, 121, 255, 0.35);
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .line {
+            height: 5px;
+            width: 100%;
+            background: #302844;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0 25px;
+        }
+
+        .line span {
+            display: block;
+            height: 100%;
+            width: 65%;
+            background: linear-gradient(90deg, #7945d9, #c19aff);
+            border-radius: 10px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 14px 25px;
+            background: #8050d8;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        a:hover {
+            background: #9a6cf0;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            margin-top: 35px;
+            color: #77718b;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <div class="logo">VERTEX 3</div>
+
+        <div class="icon">🛠️</div>
+
+        <h1>Wir sind bald <span>zurück!</span></h1>
+
+        <p>
+            Unsere Website wird gerade überarbeitet.
+            Wir arbeiten daran, VERTEX 3 noch besser zu machen.
+            Vielen Dank für deine Geduld!
+        </p>
+
+        <div class="status">● WARTUNGSARBEITEN AKTIV</div>
+
+        <p>Wir arbeiten im Hintergrund an Verbesserungen.</p>
+
+        <div class="line"><span></span></div>
+
+        <a href="https://discord.gg/S5vSpGY2ZW" target="_blank">
+            Unserem Discord beitreten
+        </a>
+
+        <div class="footer">
+            © 2027 VERTEX 3 – Gaming Community
+        </div>
+    </main>
+</body>
+</html>
