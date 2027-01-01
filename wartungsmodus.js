@@ -6,7 +6,7 @@
 // true  = Wartungsmodus aktiv
 // false = Website wieder freigeben
 
-const WARTUNG_AKTIV = true;
+const WARTUNG_AKTIV = false;
 
 (function () {
 
