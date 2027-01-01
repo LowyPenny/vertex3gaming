@@ -2,150 +2,391 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wartungsarbeiten | VERTEX 3</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+<title>Wartungsarbeiten | VERTEX 3</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            font-family: Arial, sans-serif;
-            color: #fff;
-            background:
-                radial-gradient(circle at top, #30205d 0%, transparent 45%),
-                #090914;
-        }
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at 50% 0%, #32104b 0%, transparent 55%),
+        radial-gradient(ellipse at 0% 100%, #190b2b 0%, transparent 45%),
+        #090711;
+    overflow-x: hidden;
+}
 
-        .container {
-            width: 100%;
-            max-width: 650px;
-            padding: 55px 35px;
-            text-align: center;
-            background: rgba(25, 22, 43, 0.94);
-            border: 1px solid rgba(160, 110, 255, 0.35);
-            border-radius: 22px;
-            box-shadow: 0 20px 70px rgba(0,0,0,0.5);
-        }
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(2px 2px at 15% 25%, #b66cff88 50%, transparent),
+        radial-gradient(2px 2px at 75% 15%, #b66cff66 50%, transparent),
+        radial-gradient(2px 2px at 85% 70%, #b66cff66 50%, transparent),
+        radial-gradient(2px 2px at 25% 80%, #b66cff66 50%, transparent);
+    background-size: 300px 300px;
+    animation: particles 12s linear infinite;
+}
 
-        .logo {
-            font-size: 15px;
-            font-weight: bold;
-            letter-spacing: 5px;
-            color: #b995ff;
-            margin-bottom: 35px;
-        }
+@keyframes particles {
+    from { background-position: 0 0; }
+    to { background-position: 300px 300px; }
+}
 
-        .icon {
-            font-size: 65px;
-            margin-bottom: 22px;
-        }
+.container {
+    position: relative;
+    width: 100%;
+    max-width: 740px;
+    padding: 60px 30px 35px;
+    text-align: center;
+    background: rgba(13, 10, 23, 0.94);
+    border: 1px solid rgba(174, 76, 255, 0.55);
+    border-radius: 22px;
+    box-shadow:
+        0 0 35px rgba(145, 49, 255, 0.12),
+        0 0 100px rgba(145, 49, 255, 0.08);
+}
 
-        h1 {
-            font-size: clamp(30px, 6vw, 45px);
-            margin-bottom: 18px;
-        }
+.logo {
+    font-size: 55px;
+    font-weight: 900;
+    font-style: italic;
+    color: #bd73ff;
+    text-shadow: 0 0 25px #a33dff;
+    margin-bottom: 12px;
+}
 
-        h1 span {
-            color: #a879ff;
-        }
+.brand {
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 7px;
+    color: #eee5fa;
+}
 
-        p {
-            color: #c5c1d3;
-            line-height: 1.7;
-            font-size: 16px;
-        }
+.logo-line {
+    width: 78px;
+    height: 3px;
+    margin: 25px auto;
+    border-radius: 10px;
+    background: #bd64ff;
+    box-shadow: 0 0 15px #bd64ff;
+}
 
-        .status {
-            display: inline-block;
-            margin: 28px 0;
-            padding: 11px 18px;
-            border-radius: 30px;
-            background: rgba(168, 121, 255, 0.13);
-            color: #c6a5ff;
-            border: 1px solid rgba(168, 121, 255, 0.35);
-            font-size: 13px;
-            font-weight: bold;
-        }
+.status {
+    display: inline-block;
+    padding: 10px 19px;
+    border: 1px solid #9148bd;
+    border-radius: 30px;
+    background: rgba(151, 59, 206, 0.12);
+    color: #d3a0ff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
 
-        .line {
-            height: 5px;
-            width: 100%;
-            background: #302844;
-            border-radius: 10px;
-            overflow: hidden;
-            margin: 10px 0 25px;
-        }
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    border-radius: 50%;
+    background: #c477ff;
+    box-shadow: 0 0 10px #c477ff;
+    animation: pulse 1.5s infinite;
+}
 
-        .line span {
-            display: block;
-            height: 100%;
-            width: 65%;
-            background: linear-gradient(90deg, #7945d9, #c19aff);
-            border-radius: 10px;
-        }
+@keyframes pulse {
+    50% { opacity: 0.35; }
+}
 
-        a {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 14px 25px;
-            background: #8050d8;
-            color: white;
-            text-decoration: none;
-            border-radius: 10px;
-            font-weight: bold;
-            transition: 0.2s;
-        }
+.tools {
+    margin: 35px 0 25px;
+    font-size: 43px;
+    filter: drop-shadow(0 0 15px #a94aff);
+    animation: float 3s ease-in-out infinite;
+}
 
-        a:hover {
-            background: #9a6cf0;
-            transform: translateY(-2px);
-        }
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
 
-        .footer {
-            margin-top: 35px;
-            color: #77718b;
-            font-size: 12px;
-        }
-    </style>
+h1 {
+    font-size: clamp(29px, 5vw, 43px);
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+h1 span {
+    color: #bd73ff;
+    text-shadow: 0 0 18px rgba(175, 91, 255, 0.3);
+}
+
+.description {
+    color: #c5bdce;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 520px;
+    margin: 0 auto 25px;
+}
+
+.description.second {
+    margin-bottom: 35px;
+}
+
+.countdown-title {
+    color: #d5c8e4;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 16px;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 470px;
+    margin: 0 auto 35px;
+}
+
+.time-box {
+    padding: 17px 5px;
+    border: 1px solid rgba(176, 93, 255, 0.35);
+    border-radius: 12px;
+    background: rgba(122, 54, 166, 0.12);
+}
+
+.time-box strong {
+    display: block;
+    font-size: clamp(24px, 5vw, 35px);
+    color: #c17cff;
+    text-shadow: 0 0 15px rgba(181, 91, 255, 0.4);
+    font-variant-numeric: tabular-nums;
+}
+
+.time-box small {
+    display: block;
+    margin-top: 8px;
+    color: #aaa0b9;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: #d5c8e4;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.progress {
+    height: 7px;
+    overflow: hidden;
+    border: 1px solid #51345f;
+    border-radius: 20px;
+    background: #21172b;
+    margin-bottom: 33px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 65%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #8126c9, #d184ff, #8126c9);
+    background-size: 200% 100%;
+    box-shadow: 0 0 15px #b44bff;
+    animation: progressGlow 2s linear infinite;
+}
+
+@keyframes progressGlow {
+    from { background-position: 0 0; }
+    to { background-position: 200% 0; }
+}
+
+.discord {
+    display: inline-block;
+    padding: 15px 28px;
+    border: 1px solid #c18aff;
+    border-radius: 11px;
+    background: linear-gradient(110deg, #7624a9, #9d38d5);
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.25s;
+    box-shadow: 0 0 18px rgba(160, 62, 255, 0.2);
+}
+
+.discord:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 28px rgba(180, 90, 255, 0.45);
+}
+
+.footer {
+    border-top: 1px solid rgba(255,255,255,0.09);
+    margin-top: 35px;
+    padding-top: 25px;
+    color: #82788f;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 42px 18px 28px;
+    }
+
+    .countdown {
+        gap: 7px;
+    }
+
+    .time-box {
+        padding: 14px 3px;
+    }
+
+    .brand {
+        letter-spacing: 4px;
+    }
+}
+</style>
 </head>
 
 <body>
-    <main class="container">
-        <div class="logo">VERTEX 3</div>
 
-        <div class="icon">🛠️</div>
+<main class="container">
 
-        <h1>Wir sind bald <span>zurück!</span></h1>
+    <div class="logo">V³</div>
+    <div class="brand">VERTEX 3 GAMING</div>
 
-        <p>
-            Unsere Website wird gerade überarbeitet.
-            Wir arbeiten daran, VERTEX 3 noch besser zu machen.
-            Vielen Dank für deine Geduld!
-        </p>
+    <div class="logo-line"></div>
 
-        <div class="status">● WARTUNGSARBEITEN AKTIV</div>
+    <div class="status">
+        <span class="status-dot"></span>
+        WARTUNGSARBEITEN LAUFEN
+    </div>
 
-        <p>Wir arbeiten im Hintergrund an Verbesserungen.</p>
+    <div class="tools">🛠️</div>
 
-        <div class="line"><span></span></div>
+    <h1>Wir sind bald <span>wieder da.</span></h1>
 
-        <a href="https://discord.gg/S5vSpGY2ZW" target="_blank">
-            Unserem Discord beitreten
-        </a>
+    <p class="description">
+        Unsere Website wird gerade überarbeitet und verbessert.
+        Wir arbeiten daran, euch ein noch besseres Erlebnis
+        bieten zu können.
+    </p>
 
-        <div class="footer">
-            © 2027 VERTEX 3 – Gaming Community
+    <p class="description second">
+        Vielen Dank für eure Geduld und eure Unterstützung!
+        Wir freuen uns darauf, euch bald wieder begrüßen zu dürfen.
+    </p>
+
+    <div class="countdown-title">
+        UNSER GEPLANTES COMEBACK
+    </div>
+
+    <div class="countdown">
+        <div class="time-box">
+            <strong id="days">00</strong>
+            <small>TAGE</small>
         </div>
-    </main>
+
+        <div class="time-box">
+            <strong id="hours">00</strong>
+            <small>STUNDEN</small>
+        </div>
+
+        <div class="time-box">
+            <strong id="minutes">00</strong>
+            <small>MINUTEN</small>
+        </div>
+
+        <div class="time-box">
+            <strong id="seconds">00</strong>
+            <small>SEKUNDEN</small>
+        </div>
+    </div>
+
+    <div class="progress-info">
+        <span>FORTSCHRITT DER ÜBERARBEITUNG</span>
+        <span>IN BEARBEITUNG</span>
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar"></div>
+    </div>
+
+    <a class="discord"
+       href="https://discord.gg/S5vSpGY2ZW"
+       target="_blank"
+       rel="noopener noreferrer">
+        UNSEREN DISCORD-SERVER
+    </a>
+
+    <footer class="footer">
+        © 2027 VERTEX 3
+    </footer>
+
+</main>
+
+<script>
+const comeback = new Date("2027-01-14T00:00:00+01:00").getTime();
+
+function updateCountdown() {
+    const now = Date.now();
+    const distance = comeback - now;
+
+    if (distance <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        document.querySelector(".countdown-title").textContent =
+            "DER GEPLANTE COMEBACK-TERMIN IST ERREICHT";
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((distance / (1000 * 60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2, "0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2, "0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2, "0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2, "0");
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
 </body>
 </html>
