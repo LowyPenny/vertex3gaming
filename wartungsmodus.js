@@ -6,7 +6,7 @@
 // false = Website normal erreichbar
 // true  = Wartungsmodus für alle Seiten aktiv
 
-const WARTUNG_AKTIV = false;
+const WARTUNG_AKTIV = true;
 
 (function () {
     const WARTUNGSSEITE = "/wartung.html";
