@@ -3,29 +3,22 @@
    VERTEX 3 – ZENTRALE WARTUNGSSTEUERUNG
    ===================================== */
 
-// true  = Wartungsmodus aktiv
-// false = Website wieder freigeben
+// false = Website normal erreichbar
+// true  = Wartungsmodus für alle Seiten aktiv
 
 const WARTUNG_AKTIV = false;
 
 (function () {
+    const WARTUNGSSEITE = "/wartung.html";
+    const aktuellerPfad = window.location.pathname;
 
-    if (!WARTUNG_AKTIV) {
+    // Wartungsseite darf immer geöffnet bleiben
+    if (aktuellerPfad === WARTUNGSSEITE) {
         return;
     }
 
-    // Die Wartungsseite selbst darf geöffnet bleiben.
-    const pfad = window.location.pathname;
-
-    const istWartungsseite =
-        pfad === "/" ||
-        pfad.endsWith("/index.html");
-
-    if (istWartungsseite) {
-        return;
+    // Wenn Wartungsmodus aktiv ist:
+    if (WARTUNG_AKTIV) {
+        window.location.replace(WARTUNGSSEITE);
     }
-
-    // Alle anderen Seiten zur Wartungsseite umleiten.
-    window.location.replace("/");
-
 })();
